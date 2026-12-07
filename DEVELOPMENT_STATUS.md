@@ -23,7 +23,7 @@ Overall estimate: 100% (Phases 1–8 complete).
 - A project-local `.venv` now has OSMnx 2.0.1, NetworkX 3.4.2, NumPy 2.2.3, pandas 2.2.3, SciPy 1.15.2, Qiskit 1.4.2, Qiskit Aer 0.17.0, pytest 8.3.5, OR-Tools 9.12.4544, Ruff 0.11.2, sumolib 1.29.0, TraCI 1.29.0, Streamlit 1.43.2, Folium 0.19.5, streamlit-folium 0.24.0, and Plotly 6.0.0 installed.
 - Chennai OSM extract cached locally at `data/raw/chennai_roads.osm` (39.9 MB), expanded road graph at `data/networks/chennai_tamil_nadu_india_drive.graphml` (143.9 MB), and local OSM locality/landmark GeoJSON in `data/processed/`. The graph has 145,691 nodes, 362,602 directed edges, and 84 strongly connected components; its bounding box includes the selected Tambaram study area. All these downloaded files are ignored by Git.
 - Generated local synthetic demand at `data/demand/synthetic_demand.csv`: 250 points, seed 42, 25 samples in each of 10 selected localities, total estimated charging demand 8,358.986 kWh. 110 records have a named mapped OSM feature within 800 m; records without one retain only the verified locality label. Demand and processed data files are ignored by Git.
-- The project environment has the `sumolib` and `traci` Python packages, but the current machine has no SUMO executable on `PATH`, no detected SUMO install folder, and no `SUMO_HOME` value. The optional live SUMO integration test therefore skips. Install SUMO and set `SUMO_HOME` to its installation directory to enable it; SUMO binaries are not stored in this repository.
+- SUMO 1.29.0 is installed locally under `%LOCALAPPDATA%\Programs\Eclipse\Sumo-1.29.0`; the user-level `SUMO_HOME` and `PATH` values point to the installation. The SUMO binaries are not stored in this repository, so other machines must install SUMO separately.
 - Git remote: `https://github.com/Rudeshmo/EV-Optimization.git`; pushes use the account-connected Git credential helper.
 
 ## Known issues and limitations
@@ -60,6 +60,7 @@ Overall estimate: 100% (Phases 1–8 complete).
 - Phase 8 geography tests cover OSM boundary selection, point-catchment radius, study-box filtering, polygon precedence, unique locality assignment, actual graph-node coordinate use, same-locality landmark association, and the 800 m landmark limit.
 - Final regression suite: 63 passed, 1 skipped. The skipped SUMO integration test requires an installed SUMO executable. Ruff passed; AppTest ran the main app and all seven dashboard pages without exceptions. A final demand-page smoke check showed all ten locality options.
 - Regenerated seeded demand from the expanded local OSM road graph. All 250 rows have a selected locality, coordinates equal their stored road-node coordinates, and no demand estimate is presented as measured EV activity.
+- After installing SUMO 1.29.0, the SUMO integration test passed: 1 passed (`.venv/Scripts/python.exe -m pytest -q tests/integration/test_sumo_pipeline.py -rs`).
 
 ## Commands
 
