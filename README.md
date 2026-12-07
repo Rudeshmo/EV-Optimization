@@ -6,11 +6,23 @@ The project is being delivered phase by phase. Results are labeled by their sour
 
 ## Status
 
-Phases 1–6 are implemented. Phase 6 adds a live SUMO traffic and EV charging comparison; Phase 7 is the Streamlit map dashboard. See [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md) for progress and limitations.
+Phases 1–7 are implemented. The Streamlit dashboard includes a live Chennai demand/station map and pages for optimization, routing, SUMO results, algorithm comparisons, and reports. See [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md) for progress and limitations.
 
 ## Quick start
 
-Python 3.11 is the target runtime. Create a virtual environment, install `requirements.txt`, and install the project with `python -m pip install -e .`; then run `streamlit run app/main.py` after the dashboard phase is complete. SUMO is installed separately from Python packages; see `docs/installation.md` once available.
+Python 3.11 is the target runtime. Create a virtual environment, install dependencies, download the Chennai road graph, generate synthetic demand, then launch the dashboard:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements-dev.txt
+python -m pip install -e .
+python scripts/download_network.py
+python scripts/generate_demand.py --count 250 --seed 42
+streamlit run app/main.py
+```
+
+The map uses public OpenStreetMap tiles. SUMO is installed separately only when you want to run a simulation; see [installation](docs/installation.md).
 
 To acquire the configured Chennai road graph, run `python scripts/download_network.py`. The graph is cached under `data/networks/`; use `--offline` to load only a prior cache. The downloader uses a public Asia Overpass mirror and identifies itself with a User-Agent; no key is required. Synthetic demand can be generated with `python scripts/generate_demand.py --count 250 --seed 42` after a graph has been cached. Synthetic records are explicitly flagged as synthetic.
 
@@ -40,6 +52,10 @@ python scripts/run_simulation.py --run-id seed42b --output experiments/results/c
 ```
 
 The committed sample report is [experiments/results/chennai_sumo_seed42b.json](experiments/results/chennai_sumo_seed42b.json). It records actual SUMO trip, waiting, detour, battery, and charging-event metrics. Demand is synthetic, and the results describe this bounded demonstration rather than observed Chennai traffic. See [the simulation notes](docs/simulation.md) and [SUMO's electric vehicle model](https://sumo.dlr.de/docs/Models/Electric.html).
+
+## Dashboard
+
+The dashboard opens on the Chennai overview map, with a weighted demand heat layer and selected greedy station sites. Use the sidebar to switch between demand analysis, interactive station optimization, battery-aware route planning, SUMO comparison, algorithm comparison, and experiment reports. See the [dashboard guide](docs/dashboard.md) for page details and data requirements.
 
 ## Project layout
 
