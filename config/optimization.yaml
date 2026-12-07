@@ -1,0 +1,9 @@
+candidate_count: 30
+candidate_seed: 42
+station_budget: 5
+coverage_radius_m: 5000.0
+distance_penalty: 0.25
+installation_cost_penalty: 0.02
+exact_max_assignments: 1000000
+ortools_time_limit_seconds: 30.0
+ortools_objective_scale: 100000

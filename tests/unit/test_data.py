@@ -4,10 +4,12 @@ import sys
 import types
 
 import networkx as nx
+import osmnx as ox
 import pytest
 
 from evopt.core.exceptions import GraphValidationError, NetworkAcquisitionError
 from evopt.data.data_validator import validate_graph
+from evopt.data.graph_builder import load_graphml
 from evopt.data.graph_processor import largest_connected_component
 from evopt.data.osm_loader import load_road_network
 
@@ -19,6 +21,14 @@ def test_graph_validation_reports_osm_attributes(sample_graph):
     assert result["has_length_attribute"] is True
     assert result["has_highway_attribute"] is True
     assert result["strongly_connected_components"] == 1
+
+
+def test_graphml_loader_restores_numeric_edge_attributes(tmp_path, sample_graph):
+    path = tmp_path / "sample.graphml"
+    ox.save_graphml(sample_graph, filepath=path)
+    graph = load_graphml(path)
+    edge = next(iter(graph.edges(data=True)))
+    assert isinstance(edge[2]["length"], float)
 
 
 def test_graph_validation_rejects_missing_coordinates():
@@ -56,7 +66,8 @@ def test_cached_graph_avoids_osm_download(tmp_path, sample_graph, monkeypatch):
     cache = tmp_path / "test_area_drive.graphml"
     nx.write_graphml(sample_graph, cache)
     fake_osmnx = types.SimpleNamespace(
-        graph_from_place=lambda *args, **kwargs: pytest.fail("cache should prevent download")
+        graph_from_place=lambda *args, **kwargs: pytest.fail("cache should prevent download"),
+        load_graphml=lambda filepath: nx.read_graphml(filepath),
     )
     monkeypatch.setitem(sys.modules, "osmnx", fake_osmnx)
     graph = load_road_network("Test Area", cache_dir=tmp_path)

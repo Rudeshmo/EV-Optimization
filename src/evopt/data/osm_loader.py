@@ -45,7 +45,9 @@ def load_road_network(
     cache_path.parent.mkdir(parents=True, exist_ok=True)
 
     def load_cache() -> nx.MultiDiGraph:
-        graph = nx.read_graphml(cache_path)
+        import osmnx as ox
+
+        graph = ox.load_graphml(filepath=cache_path)
         validate_graph(graph)
         return graph  # type: ignore[return-value]
 

@@ -1,0 +1,67 @@
+{
+  "parameters": {
+    "candidate_count": 12,
+    "station_budget": 3,
+    "seed": 42,
+    "coverage_radius_m": 5000.0,
+    "distance_penalty": 0.25,
+    "installation_cost_penalty": 0.02
+  },
+  "demand_is_synthetic": true,
+  "results": [
+    {
+      "algorithm": "greedy",
+      "selected_station_ids": [
+        "S0001",
+        "S0007",
+        "S0005"
+      ],
+      "objective_value": 21.780341693312867,
+      "feasible": true,
+      "runtime_seconds": 0.0008716000011190772,
+      "metrics": {
+        "covered_demand_weight": 26.320300000000003,
+        "weighted_coverage_fraction": 0.183490504544336,
+        "average_access_distance_m": 3404.1848358013635,
+        "total_installation_cost": 3.0,
+        "selected_station_count": 3
+      }
+    },
+    {
+      "algorithm": "exact",
+      "selected_station_ids": [
+        "S0001",
+        "S0005",
+        "S0007"
+      ],
+      "objective_value": 21.780341693312867,
+      "feasible": true,
+      "runtime_seconds": 0.06081909999920754,
+      "metrics": {
+        "covered_demand_weight": 26.320300000000003,
+        "weighted_coverage_fraction": 0.183490504544336,
+        "average_access_distance_m": 3404.1848358013635,
+        "total_installation_cost": 3.0,
+        "selected_station_count": 3
+      }
+    },
+    {
+      "algorithm": "ortools-cp-sat",
+      "selected_station_ids": [
+        "S0001",
+        "S0005",
+        "S0007"
+      ],
+      "objective_value": 21.780341693312867,
+      "feasible": true,
+      "runtime_seconds": 0.061969000000317465,
+      "metrics": {
+        "covered_demand_weight": 26.320300000000003,
+        "weighted_coverage_fraction": 0.183490504544336,
+        "average_access_distance_m": 3404.1848358013635,
+        "total_installation_cost": 3.0,
+        "selected_station_count": 3
+      }
+    }
+  ]
+}
