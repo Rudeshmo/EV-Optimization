@@ -6,7 +6,7 @@ The project is being delivered phase by phase. Results are labeled by their sour
 
 ## Status
 
-Phase 4 (QUBO formulation and simulated QAOA) is implemented. See [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md) for progress and limitations.
+Phase 5 (QUBO/QAOA and battery-aware routing) is implemented. See [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md) for progress and limitations.
 
 ## Quick start
 
@@ -17,6 +17,10 @@ To acquire the configured Chennai road graph, run `python scripts/download_netwo
 Classical station placement uses the shared weighted-coverage and access-distance objective described in [the mathematical formulation](docs/mathematical_formulation.md). Run `python scripts/run_optimization.py --candidate-count 12 --station-budget 3` to compare greedy, exact-small-instance, and OR-Tools CP-SAT results. Sample output is in `experiments/results/chennai_classical_seed42.json`.
 
 For an intentionally small QAOA run, use `python scripts/run_qaoa.py --candidate-count 3 --demand-count 2 --station-budget 1 --depth 1`. It exhaustively validates the QUBO first, runs Qiskit Aer measurements, compares with greedy and exact classical results, and reports when the measured QAOA samples contain no feasible solution. QAOA is capped at 18 qubits by default. The reproducible sample result is in [experiments/results/chennai_qaoa_seed42.json](experiments/results/chennai_qaoa_seed42.json); it uses synthetic demand and is not evidence of quantum advantage.
+
+For a battery-aware Chennai route using greedily selected charging stations, run `python scripts/run_routing.py --origin-index 0 --destination-index 249`. The command plans a directed road route, checks battery reserve on every leg, estimates charging stops and remaining state of charge, and writes JSON when `--output` is supplied. Configure battery and speed inputs with the command options or see [config/routing.yaml](config/routing.yaml). A route with no feasible charging sequence is reported with a reason.
+
+The reproducible sample is [experiments/results/chennai_route_seed42.json](experiments/results/chennai_route_seed42.json). It uses synthetic demand and estimates one charging stop on a 19.14 km route; see [the routing assumptions and limitations](docs/mathematical_formulation.md#battery-aware-routing).
 
 ## Project layout
 

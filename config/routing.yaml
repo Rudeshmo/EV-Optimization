@@ -1,0 +1,7 @@
+# Demonstration defaults. Consumption is constant per road kilometre.
+battery_capacity_kwh: 40.0
+initial_soc_percent: 60.0
+consumption_kwh_per_km: 0.20
+reserve_soc_percent: 10.0
+average_speed_kph: 30.0
+charging_power_kw: 50.0

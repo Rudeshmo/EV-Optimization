@@ -8,12 +8,12 @@ Last updated: 2026-12-07
 - [x] Phase 2: OSM caching/loading, graph validation/processing, synthetic demand generation, and a local Chennai road dataset are complete.
 - [x] Phase 3: Candidate generation, shared placement objective/constraints, greedy, exact, and OR-Tools CP-SAT baselines implemented, tested, and run against the cached Chennai graph.
 - [x] Phase 4: Assignment/slack QUBO, exhaustive energy validation, Ising conversion, parameterized QAOA, and Aer measurements implemented and reviewed.
-- [ ] Phase 5: Battery-aware routing.
+- [x] Phase 5: Directed road routing, battery reserve checks, charging-stop planning, route validation, CLI, and a cached Chennai demo are complete.
 - [ ] Phase 6: SUMO simulation.
 - [ ] Phase 7: Streamlit dashboard.
 - [ ] Phase 8: Integration, testing, documentation, and demo outputs.
 
-Overall estimate: 50% (Phases 1–4 complete).
+Overall estimate: 63% (Phases 1–5 complete).
 
 ## Environment
 
@@ -29,10 +29,11 @@ Overall estimate: 50% (Phases 1–4 complete).
 
 ## Known issues and limitations
 
-- EV routing, SUMO simulation, and dashboard modules remain pending.
+- SUMO simulation and dashboard modules remain pending.
 - Full dependency pins passed `python -m pip install --dry-run -r requirements-dev.txt` on Python 3.11.9; the Phase 2 and Phase 4 dependency subsets are installed in `.venv`.
 - SUMO is a separate system installation and is currently unavailable.
 - QUBO encoding supports the station-count budget but not the optional installation-cost ceiling; QAOA is limited to 18 qubits by default and uses a statevector optimizer plus Aer simulation.
+- Routing uses distance-shortest road legs, constant energy use per kilometre, full charges at selected stations, constant charging power, and edge travel-time attributes or a fallback average speed. It does not model traffic, elevation, weather, charger availability, or charge curves.
 - The current extract uses the OSM geocoded Chennai city bounding box (12.8519771–13.2351580 N, 80.1339233–80.3328982 E); it is a practical urban-area subset, not the full Greater Chennai metropolitan region.
 - OSM data timestamp: 2026-12-05T21:22:02Z. Source: OpenStreetMap via the public Asia Overpass mirror; attribution is documented in `docs/data_sources.md`.
 
@@ -49,6 +50,11 @@ Overall estimate: 50% (Phases 1–4 complete).
 - Full-data placement smoke run on 12 candidates and a 3-station budget: greedy, exact, and OR-Tools agreed on objective `21.780342`, weighted coverage `18.349%`, and weighted average access distance `3,404 m`.
 - QUBO exhaustive sample: all 128 states checked for a 7-variable model; the QUBO ground energy `-0.295719` matched the exact classical objective `0.295719`.
 - Seeded 7-qubit QAOA sample (1024 Aer shots) returned the same feasible station and objective as greedy and exact classical solvers. Its optimized expected QUBO energy (`4.064`) remained above the ground energy (`-0.296`); demand is synthetic and the run does not show quantum advantage.
+- Full suite after routing: 43 passed (`.venv/Scripts/python.exe -m pytest -q`); the 152 Qiskit/Aer dependency deprecation warnings remain.
+- Routing unit tests verify directed reachability, distance/time/energy metrics, reserve enforcement, chained charging stops, origin charging, no-route explanations, the service wrapper, and result consistency.
+- Cached Chennai route demo: demand `D00001` to `D00250`, greedy-selected stations `S0001`, `S0007`, `S0005`, 19.14 km, one charging stop (13.47 minutes), and 76.55% estimated remaining state of charge. Inputs are synthetic; output is in `experiments/results/chennai_route_seed42.json`.
+- Ruff, `compileall`, and `git diff --check` passed after Phase 5 changes.
+- `python -m pip install -e . --no-deps` succeeded with the standard isolated build; `python scripts/run_routing.py --help` imports successfully after installation.
 
 ## Commands
 
@@ -59,5 +65,5 @@ Overall estimate: 50% (Phases 1–4 complete).
 
 ## Next action
 
-Proceed to Phase 5: battery-aware EV routing.
+Proceed to Phase 6: SUMO traffic simulation.
 

@@ -71,3 +71,17 @@ The default penalty `P` exceeds the sum of all positive service scores and the i
 ## Ising and QAOA
 
 The encoder maps each binary variable with `x_i=(1-Z_i)/2`. For a linear QUBO term `a_i x_i`, the Ising contributions are `a_i/2 - a_i Z_i/2`. For a quadratic term `b_ij x_i x_j`, they are `b_ij/4 * (I - Z_i - Z_j + Z_i Z_j)`. The QAOA circuit prepares a uniform superposition, applies p cost layers and p transverse-field X-mixer layers, and measures every QUBO variable. COBYLA tunes the angles using Qiskit Statevector expectation values; Qiskit Aer produces the final shot counts. The solver selects the highest-objective feasible station set actually observed in those measured samples, or reports no feasible sample.
+
+## Battery-aware routing
+
+The route planner uses directed minimum-distance road paths. For a road leg of length `d_km`, estimated energy use is:
+
+```text
+energy_used_kWh = d_km * consumption_kWh_per_km
+```
+
+A leg is allowed only when the battery after the leg is at or above the configured reserve. For a battery with capacity `C`, reserve fraction `r`, and consumption `e`, the full-charge range to reserve is `C(1-r)/e`. Initial range uses the configured initial state of charge in place of `C`.
+
+The planner builds a waypoint graph from the origin, selected charging stations, and destination. It connects waypoints only when a directed road path exists and the leg satisfies the battery limit. At every visited station, the demonstration model charges to 100% at a constant configured power. The waypoint path minimizes estimated driving time plus charging time; each road leg itself is minimum distance. Edge `travel_time` values are used when available; otherwise the configured average road speed estimates time.
+
+This is a transparent planning approximation. It does not model traffic-dependent speeds, elevation, weather, auxiliary loads, charger availability, partial-charge optimization, charging curves, or battery degradation. If no feasible sequence exists, the result contains an explanation and no fabricated route metrics.
