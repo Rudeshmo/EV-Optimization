@@ -9,29 +9,28 @@ Last updated: 2026-12-07
 - [x] Phase 3: Candidate generation, shared placement objective/constraints, greedy, exact, and OR-Tools CP-SAT baselines implemented, tested, and run against the cached Chennai graph.
 - [x] Phase 4: Assignment/slack QUBO, exhaustive energy validation, Ising conversion, parameterized QAOA, and Aer measurements implemented and reviewed.
 - [x] Phase 5: Directed road routing, battery reserve checks, charging-stop planning, route validation, CLI, and a cached Chennai demo are complete.
-- [ ] Phase 6: SUMO simulation.
+- [x] Phase 6: SUMO network conversion, matched baseline/charging scenarios, live TraCI execution, metrics, sample report, and documentation complete.
 - [ ] Phase 7: Streamlit dashboard.
 - [ ] Phase 8: Integration, testing, documentation, and demo outputs.
 
-Overall estimate: 63% (Phases 1–5 complete).
+Overall estimate: 75% (Phases 1–6 complete).
 
 ## Environment
 
 - Python: 3.11.9 available.
 - Git: 2.54.0 available.
 - NumPy 2.1.3, pandas 2.2.2, SciPy 1.15.1 already present globally.
-- A project-local `.venv` now has OSMnx 2.0.1, NetworkX 3.4.2, NumPy 2.2.3, pandas 2.2.3, SciPy 1.15.2, Qiskit 1.4.2, Qiskit Aer 0.17.0, pytest 8.3.5, OR-Tools 9.12.4544, and Ruff 0.11.2 installed; dashboard dependencies remain pending.
+- A project-local `.venv` now has OSMnx 2.0.1, NetworkX 3.4.2, NumPy 2.2.3, pandas 2.2.3, SciPy 1.15.2, Qiskit 1.4.2, Qiskit Aer 0.17.0, pytest 8.3.5, OR-Tools 9.12.4544, Ruff 0.11.2, sumolib 1.29.0, and TraCI 1.29.0 installed; dashboard dependencies remain pending.
 - Chennai OSM extract cached locally at `data/raw/chennai_roads.osm` (39.9 MB) and `data/networks/chennai_tamil_nadu_india_drive.graphml` (122.6 MB). Graph: 126,367 nodes, 313,079 directed edges, 252 strongly connected components.
 - Generated local synthetic demand at `data/demand/synthetic_demand.csv`: 250 points, seed 42, total estimated charging demand 8,606.548 kWh. These data files are ignored by Git.
-- Streamlit, Folium, Plotly, sumolib, and TraCI are not installed in the project environment.
-- `sumo` command is not available on PATH.
+- SUMO 1.29.0 was downloaded as the official portable Windows ZIP, checksum-verified, and extracted outside the repository. Set `SUMO_HOME` to its install folder to run simulations; no binary or downloaded dataset is committed.
 - Git remote: `https://github.com/Rudeshmo/EV-Optimization.git`; pushes use the account-connected Git credential helper.
 
 ## Known issues and limitations
 
-- SUMO simulation and dashboard modules remain pending.
+- The SUMO comparison uses synthetic trips on a bounded Chennai subarea; it is not calibrated to observed traffic counts or citywide congestion.
 - Full dependency pins passed `python -m pip install --dry-run -r requirements-dev.txt` on Python 3.11.9; the Phase 2 and Phase 4 dependency subsets are installed in `.venv`.
-- SUMO is a separate system installation and is currently unavailable.
+- SUMO is a separate system installation. The Python client libraries are pinned, but each machine must install SUMO and download its local OSM extract.
 - QUBO encoding supports the station-count budget but not the optional installation-cost ceiling; QAOA is limited to 18 qubits by default and uses a statevector optimizer plus Aer simulation.
 - Routing uses distance-shortest road legs, constant energy use per kilometre, full charges at selected stations, constant charging power, and edge travel-time attributes or a fallback average speed. It does not model traffic, elevation, weather, charger availability, or charge curves.
 - The current extract uses the OSM geocoded Chennai city bounding box (12.8519771–13.2351580 N, 80.1339233–80.3328982 E); it is a practical urban-area subset, not the full Greater Chennai metropolitan region.
@@ -55,15 +54,18 @@ Overall estimate: 63% (Phases 1–5 complete).
 - Cached Chennai route demo: demand `D00001` to `D00250`, greedy-selected stations `S0001`, `S0007`, `S0005`, 19.14 km, one charging stop (13.47 minutes), and 76.55% estimated remaining state of charge. Inputs are synthetic; output is in `experiments/results/chennai_route_seed42.json`.
 - Ruff, `compileall`, and `git diff --check` passed after Phase 5 changes.
 - `python -m pip install -e . --no-deps` succeeded with the standard isolated build; `python scripts/run_routing.py --help` imports successfully after installation.
+- SUMO 1.29.0 live run on a 3,156-node/7,569-edge Chennai subnetwork: matched baseline and charging simulations each completed 120 vehicles, including 24 EVs. The charging scenario recorded 24 events and 76.03 kWh delivered. Mean all-vehicle trip time was 421.6 s baseline and 488.4 s with charging detours; paired EV time increased by 334.5 s and route length by 2,392.6 m. Demand is synthetic; full report: `experiments/results/chennai_sumo_seed42b.json`.
+- Phase 6 verification: 50 tests passed, including live SUMO/TraCI smoke coverage; Ruff, `compileall`, and `git diff --check` passed. The 152 Qiskit/Aer dependency deprecation warnings remain.
 
 ## Commands
 
 - Create environment: `python -m venv .venv`
 - Install dependencies: `python -m pip install -r requirements-dev.txt`
 - Run tests: `.venv/Scripts/python.exe -m pytest`
+- Run the SUMO sample after setting `SUMO_HOME` and downloading local data: `python scripts/run_simulation.py --run-id seed42 --output experiments/results/chennai_sumo_seed42.json`
 - Launch (after dashboard phase): `streamlit run app/main.py`
 
 ## Next action
 
-Proceed to Phase 6: SUMO traffic simulation.
+Proceed to Phase 7: Streamlit map dashboard.
 

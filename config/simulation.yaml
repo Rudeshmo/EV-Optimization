@@ -1,0 +1,19 @@
+# Reproducible small traffic demonstration; road network is generated locally.
+sumo_version: 1.29.0
+network_output: simulation/sumo/networks/chennai_sumo_region.net.xml
+route_output_dir: simulation/sumo/routes
+output_dir: simulation/sumo/outputs
+osm_file: data/raw/chennai_roads.osm
+geographic_boundary: [80.23, 12.885, 80.28, 12.935]
+charging_station_id: CS_S0007
+placement_station_id: S0007
+vehicle_count: 120
+electric_vehicle_count: 24
+simulation_duration_seconds: 3600
+departure_period_seconds: 1800
+step_length_seconds: 1.0
+seed: 42
+battery_capacity_wh: 35000
+initial_battery_charge_wh: 10000
+charging_power_w: 100000
+charging_stop_seconds: 120

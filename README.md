@@ -6,7 +6,7 @@ The project is being delivered phase by phase. Results are labeled by their sour
 
 ## Status
 
-Phase 5 (QUBO/QAOA and battery-aware routing) is implemented. See [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md) for progress and limitations.
+Phases 1–6 are implemented. Phase 6 adds a live SUMO traffic and EV charging comparison; Phase 7 is the Streamlit map dashboard. See [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md) for progress and limitations.
 
 ## Quick start
 
@@ -21,6 +21,25 @@ For an intentionally small QAOA run, use `python scripts/run_qaoa.py --candidate
 For a battery-aware Chennai route using greedily selected charging stations, run `python scripts/run_routing.py --origin-index 0 --destination-index 249`. The command plans a directed road route, checks battery reserve on every leg, estimates charging stops and remaining state of charge, and writes JSON when `--output` is supplied. Configure battery and speed inputs with the command options or see [config/routing.yaml](config/routing.yaml). A route with no feasible charging sequence is reported with a reason.
 
 The reproducible sample is [experiments/results/chennai_route_seed42.json](experiments/results/chennai_route_seed42.json). It uses synthetic demand and estimates one charging stop on a 19.14 km route; see [the routing assumptions and limitations](docs/mathematical_formulation.md#battery-aware-routing).
+
+## SUMO simulation
+
+SUMO 1.29.0 is required for the simulation. Install SUMO from the [official download page](https://sumo.dlr.de/docs/Downloads.php), then follow [the local installation steps](docs/installation.md). The Python client libraries are pinned in `requirements.txt`.
+
+Download the Chennai GraphML network for optimization/routing and a bounded raw OSM extract for SUMO:
+
+```powershell
+python scripts/download_network.py
+python scripts/download_osm_extract.py
+```
+
+Run a reproducible 120-vehicle comparison using matched synthetic trips. The charging scenario sends 24 EVs through the greedily selected S0007 charging station; SUMO generates the road network from the raw OSM file on first run.
+
+```powershell
+python scripts/run_simulation.py --run-id seed42b --output experiments/results/chennai_sumo_seed42b.json
+```
+
+The committed sample report is [experiments/results/chennai_sumo_seed42b.json](experiments/results/chennai_sumo_seed42b.json). It records actual SUMO trip, waiting, detour, battery, and charging-event metrics. Demand is synthetic, and the results describe this bounded demonstration rather than observed Chennai traffic. See [the simulation notes](docs/simulation.md) and [SUMO's electric vehicle model](https://sumo.dlr.de/docs/Models/Electric.html).
 
 ## Project layout
 

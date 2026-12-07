@@ -1,0 +1,1905 @@
+{
+  "parameters": {
+    "sumo_version": "Eclipse SUMO sumo 1.29.0",
+    "station_id": "S0007",
+    "station_network_node": 370651537,
+    "station_latitude": 12.9075532,
+    "station_longitude": 80.254878,
+    "charging_station_edge_id": "-32912404#6",
+    "network_boundary": [
+      80.23,
+      12.885,
+      80.28,
+      12.935
+    ],
+    "network_nodes": 3156,
+    "network_edges": 7569,
+    "vehicle_count": 120,
+    "electric_vehicle_count": 24,
+    "simulation_duration_seconds": 3600.0,
+    "departure_period_seconds": 1800.0,
+    "charging_stop_seconds": 120.0,
+    "battery_capacity_wh": 35000.0,
+    "initial_battery_charge_wh": 10000.0,
+    "charging_power_w": 100000.0,
+    "seed": 42,
+    "run_id": "seed42b"
+  },
+  "demand_is_synthetic": true,
+  "traffic_demand_matched": true,
+  "selected_charging_station_ids": [
+    "S0007"
+  ],
+  "baseline": {
+    "completed_vehicles": 120,
+    "throughput_vehicles_per_hour": 120.0,
+    "average_travel_time_seconds": 421.575,
+    "average_waiting_time_seconds": 10.766666666666667,
+    "average_time_loss_seconds": 73.21675,
+    "average_route_length_m": 4919.747,
+    "completed_electric_vehicles": 24,
+    "electric_average_travel_time_seconds": 492.9583333333333,
+    "electric_average_route_length_m": 5850.919166666666,
+    "charging_event_count": 0,
+    "vehicles_charged": 0,
+    "total_energy_charged_wh": 0,
+    "average_charging_duration_seconds": null,
+    "vehicle_metrics": {
+      "veh-0007": {
+        "vehicle_type": "car",
+        "duration_seconds": 102.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 18.34,
+        "route_length_m": 1315.69
+      },
+      "veh-0006": {
+        "vehicle_type": "car",
+        "duration_seconds": 131.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 33.39,
+        "route_length_m": 1295.47
+      },
+      "veh-0000": {
+        "vehicle_type": "ev",
+        "duration_seconds": 290.0,
+        "waiting_time_seconds": 26.0,
+        "time_loss_seconds": 61.77,
+        "route_length_m": 3482.57
+      },
+      "veh-0001": {
+        "vehicle_type": "car",
+        "duration_seconds": 305.0,
+        "waiting_time_seconds": 29.0,
+        "time_loss_seconds": 68.39,
+        "route_length_m": 3723.84
+      },
+      "veh-0004": {
+        "vehicle_type": "car",
+        "duration_seconds": 270.0,
+        "waiting_time_seconds": 5.0,
+        "time_loss_seconds": 38.09,
+        "route_length_m": 3446.41
+      },
+      "veh-0002": {
+        "vehicle_type": "car",
+        "duration_seconds": 358.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 42.42,
+        "route_length_m": 5108.18
+      },
+      "veh-0016": {
+        "vehicle_type": "car",
+        "duration_seconds": 154.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 31.92,
+        "route_length_m": 1870.02
+      },
+      "veh-0003": {
+        "vehicle_type": "car",
+        "duration_seconds": 406.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 81.12,
+        "route_length_m": 2850.36
+      },
+      "veh-0024": {
+        "vehicle_type": "car",
+        "duration_seconds": 101.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 17.91,
+        "route_length_m": 1032.72
+      },
+      "veh-0012": {
+        "vehicle_type": "car",
+        "duration_seconds": 289.0,
+        "waiting_time_seconds": 13.0,
+        "time_loss_seconds": 51.53,
+        "route_length_m": 2829.85
+      },
+      "veh-0029": {
+        "vehicle_type": "car",
+        "duration_seconds": 111.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 12.62,
+        "route_length_m": 1544.09
+      },
+      "veh-0014": {
+        "vehicle_type": "car",
+        "duration_seconds": 482.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 58.85,
+        "route_length_m": 6200.0
+      },
+      "veh-0036": {
+        "vehicle_type": "car",
+        "duration_seconds": 165.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 26.5,
+        "route_length_m": 1959.09
+      },
+      "veh-0032": {
+        "vehicle_type": "car",
+        "duration_seconds": 235.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 37.83,
+        "route_length_m": 2351.12
+      },
+      "veh-0011": {
+        "vehicle_type": "car",
+        "duration_seconds": 560.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 72.96,
+        "route_length_m": 7194.66
+      },
+      "veh-0010": {
+        "vehicle_type": "ev",
+        "duration_seconds": 580.0,
+        "waiting_time_seconds": 10.0,
+        "time_loss_seconds": 91.19,
+        "route_length_m": 6439.64
+      },
+      "veh-0039": {
+        "vehicle_type": "car",
+        "duration_seconds": 155.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 32.63,
+        "route_length_m": 1204.55
+      },
+      "veh-0015": {
+        "vehicle_type": "ev",
+        "duration_seconds": 546.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 72.57,
+        "route_length_m": 6833.3
+      },
+      "veh-0018": {
+        "vehicle_type": "car",
+        "duration_seconds": 505.0,
+        "waiting_time_seconds": 1.0,
+        "time_loss_seconds": 76.2,
+        "route_length_m": 5964.4
+      },
+      "veh-0023": {
+        "vehicle_type": "car",
+        "duration_seconds": 438.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 91.05,
+        "route_length_m": 5234.95
+      },
+      "veh-0026": {
+        "vehicle_type": "car",
+        "duration_seconds": 412.0,
+        "waiting_time_seconds": 71.0,
+        "time_loss_seconds": 128.91,
+        "route_length_m": 4115.74
+      },
+      "veh-0028": {
+        "vehicle_type": "car",
+        "duration_seconds": 398.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 73.06,
+        "route_length_m": 4348.67
+      },
+      "veh-0038": {
+        "vehicle_type": "car",
+        "duration_seconds": 250.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 26.27,
+        "route_length_m": 3407.79
+      },
+      "veh-0013": {
+        "vehicle_type": "car",
+        "duration_seconds": 627.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 102.53,
+        "route_length_m": 8252.17
+      },
+      "veh-0009": {
+        "vehicle_type": "car",
+        "duration_seconds": 694.0,
+        "waiting_time_seconds": 1.0,
+        "time_loss_seconds": 90.55,
+        "route_length_m": 7403.78
+      },
+      "veh-0037": {
+        "vehicle_type": "car",
+        "duration_seconds": 282.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 45.75,
+        "route_length_m": 3546.54
+      },
+      "veh-0005": {
+        "vehicle_type": "ev",
+        "duration_seconds": 788.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 121.32,
+        "route_length_m": 9833.66
+      },
+      "veh-0027": {
+        "vehicle_type": "car",
+        "duration_seconds": 461.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 52.24,
+        "route_length_m": 5432.11
+      },
+      "veh-0020": {
+        "vehicle_type": "ev",
+        "duration_seconds": 574.0,
+        "waiting_time_seconds": 1.0,
+        "time_loss_seconds": 121.26,
+        "route_length_m": 6852.56
+      },
+      "veh-0017": {
+        "vehicle_type": "car",
+        "duration_seconds": 628.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 80.35,
+        "route_length_m": 7177.62
+      },
+      "veh-0033": {
+        "vehicle_type": "car",
+        "duration_seconds": 402.0,
+        "waiting_time_seconds": 31.0,
+        "time_loss_seconds": 70.3,
+        "route_length_m": 5149.5
+      },
+      "veh-0034": {
+        "vehicle_type": "car",
+        "duration_seconds": 388.0,
+        "waiting_time_seconds": 48.0,
+        "time_loss_seconds": 112.0,
+        "route_length_m": 4434.1
+      },
+      "veh-0025": {
+        "vehicle_type": "ev",
+        "duration_seconds": 554.0,
+        "waiting_time_seconds": 23.0,
+        "time_loss_seconds": 103.85,
+        "route_length_m": 6790.29
+      },
+      "veh-0044": {
+        "vehicle_type": "car",
+        "duration_seconds": 285.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 38.14,
+        "route_length_m": 3939.19
+      },
+      "veh-0046": {
+        "vehicle_type": "car",
+        "duration_seconds": 276.0,
+        "waiting_time_seconds": 4.0,
+        "time_loss_seconds": 45.82,
+        "route_length_m": 3385.76
+      },
+      "veh-0053": {
+        "vehicle_type": "car",
+        "duration_seconds": 173.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 27.3,
+        "route_length_m": 2189.24
+      },
+      "veh-0057": {
+        "vehicle_type": "car",
+        "duration_seconds": 121.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 13.19,
+        "route_length_m": 1628.32
+      },
+      "veh-0019": {
+        "vehicle_type": "car",
+        "duration_seconds": 702.0,
+        "waiting_time_seconds": 30.0,
+        "time_loss_seconds": 117.48,
+        "route_length_m": 9527.63
+      },
+      "veh-0030": {
+        "vehicle_type": "ev",
+        "duration_seconds": 537.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 77.34,
+        "route_length_m": 6111.85
+      },
+      "veh-0051": {
+        "vehicle_type": "car",
+        "duration_seconds": 226.0,
+        "waiting_time_seconds": 65.0,
+        "time_loss_seconds": 84.16,
+        "route_length_m": 2294.29
+      },
+      "veh-0052": {
+        "vehicle_type": "car",
+        "duration_seconds": 215.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 30.36,
+        "route_length_m": 2228.88
+      },
+      "veh-0050": {
+        "vehicle_type": "ev",
+        "duration_seconds": 263.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 33.22,
+        "route_length_m": 3475.61
+      },
+      "veh-0021": {
+        "vehicle_type": "car",
+        "duration_seconds": 728.0,
+        "waiting_time_seconds": 38.0,
+        "time_loss_seconds": 140.45,
+        "route_length_m": 7977.12
+      },
+      "veh-0042": {
+        "vehicle_type": "car",
+        "duration_seconds": 429.0,
+        "waiting_time_seconds": 32.0,
+        "time_loss_seconds": 76.97,
+        "route_length_m": 5091.16
+      },
+      "veh-0022": {
+        "vehicle_type": "car",
+        "duration_seconds": 731.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 139.34,
+        "route_length_m": 8572.65
+      },
+      "veh-0008": {
+        "vehicle_type": "car",
+        "duration_seconds": 949.0,
+        "waiting_time_seconds": 1.0,
+        "time_loss_seconds": 143.51,
+        "route_length_m": 10040.32
+      },
+      "veh-0041": {
+        "vehicle_type": "car",
+        "duration_seconds": 457.0,
+        "waiting_time_seconds": 3.0,
+        "time_loss_seconds": 62.43,
+        "route_length_m": 5199.06
+      },
+      "veh-0043": {
+        "vehicle_type": "car",
+        "duration_seconds": 430.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 64.53,
+        "route_length_m": 4570.88
+      },
+      "veh-0047": {
+        "vehicle_type": "car",
+        "duration_seconds": 375.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 61.13,
+        "route_length_m": 4419.99
+      },
+      "veh-0045": {
+        "vehicle_type": "ev",
+        "duration_seconds": 474.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 91.64,
+        "route_length_m": 5083.03
+      },
+      "veh-0066": {
+        "vehicle_type": "car",
+        "duration_seconds": 183.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 31.79,
+        "route_length_m": 1561.55
+      },
+      "veh-0054": {
+        "vehicle_type": "car",
+        "duration_seconds": 364.0,
+        "waiting_time_seconds": 41.0,
+        "time_loss_seconds": 86.13,
+        "route_length_m": 4465.5
+      },
+      "veh-0035": {
+        "vehicle_type": "ev",
+        "duration_seconds": 653.0,
+        "waiting_time_seconds": 1.0,
+        "time_loss_seconds": 114.33,
+        "route_length_m": 8381.3
+      },
+      "veh-0069": {
+        "vehicle_type": "car",
+        "duration_seconds": 175.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 29.58,
+        "route_length_m": 1994.78
+      },
+      "veh-0072": {
+        "vehicle_type": "car",
+        "duration_seconds": 164.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 40.92,
+        "route_length_m": 1636.96
+      },
+      "veh-0068": {
+        "vehicle_type": "car",
+        "duration_seconds": 232.0,
+        "waiting_time_seconds": 77.0,
+        "time_loss_seconds": 104.2,
+        "route_length_m": 1969.3
+      },
+      "veh-0049": {
+        "vehicle_type": "car",
+        "duration_seconds": 519.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 91.19,
+        "route_length_m": 6254.66
+      },
+      "veh-0040": {
+        "vehicle_type": "ev",
+        "duration_seconds": 706.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 86.72,
+        "route_length_m": 7858.17
+      },
+      "veh-0056": {
+        "vehicle_type": "car",
+        "duration_seconds": 467.0,
+        "waiting_time_seconds": 17.0,
+        "time_loss_seconds": 96.56,
+        "route_length_m": 5743.04
+      },
+      "veh-0031": {
+        "vehicle_type": "car",
+        "duration_seconds": 849.0,
+        "waiting_time_seconds": 1.0,
+        "time_loss_seconds": 167.44,
+        "route_length_m": 10006.09
+      },
+      "veh-0062": {
+        "vehicle_type": "car",
+        "duration_seconds": 388.0,
+        "waiting_time_seconds": 58.0,
+        "time_loss_seconds": 92.82,
+        "route_length_m": 4659.06
+      },
+      "veh-0065": {
+        "vehicle_type": "ev",
+        "duration_seconds": 344.0,
+        "waiting_time_seconds": 25.0,
+        "time_loss_seconds": 71.12,
+        "route_length_m": 4084.1
+      },
+      "veh-0055": {
+        "vehicle_type": "ev",
+        "duration_seconds": 500.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 91.49,
+        "route_length_m": 6048.77
+      },
+      "veh-0070": {
+        "vehicle_type": "ev",
+        "duration_seconds": 297.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 40.63,
+        "route_length_m": 3687.19
+      },
+      "veh-0048": {
+        "vehicle_type": "car",
+        "duration_seconds": 635.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 102.49,
+        "route_length_m": 6961.59
+      },
+      "veh-0058": {
+        "vehicle_type": "car",
+        "duration_seconds": 519.0,
+        "waiting_time_seconds": 39.0,
+        "time_loss_seconds": 116.73,
+        "route_length_m": 6524.04
+      },
+      "veh-0061": {
+        "vehicle_type": "car",
+        "duration_seconds": 492.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 76.8,
+        "route_length_m": 5103.05
+      },
+      "veh-0073": {
+        "vehicle_type": "car",
+        "duration_seconds": 312.0,
+        "waiting_time_seconds": 2.0,
+        "time_loss_seconds": 47.17,
+        "route_length_m": 4152.58
+      },
+      "veh-0081": {
+        "vehicle_type": "car",
+        "duration_seconds": 196.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 35.4,
+        "route_length_m": 2305.33
+      },
+      "veh-0093": {
+        "vehicle_type": "car",
+        "duration_seconds": 60.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 13.4,
+        "route_length_m": 699.15
+      },
+      "veh-0059": {
+        "vehicle_type": "car",
+        "duration_seconds": 580.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 100.38,
+        "route_length_m": 6684.63
+      },
+      "veh-0071": {
+        "vehicle_type": "car",
+        "duration_seconds": 406.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 77.54,
+        "route_length_m": 4601.38
+      },
+      "veh-0078": {
+        "vehicle_type": "car",
+        "duration_seconds": 301.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 49.06,
+        "route_length_m": 3465.97
+      },
+      "veh-0067": {
+        "vehicle_type": "car",
+        "duration_seconds": 478.0,
+        "waiting_time_seconds": 21.0,
+        "time_loss_seconds": 74.13,
+        "route_length_m": 6241.64
+      },
+      "veh-0077": {
+        "vehicle_type": "car",
+        "duration_seconds": 346.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 53.52,
+        "route_length_m": 3038.09
+      },
+      "veh-0094": {
+        "vehicle_type": "car",
+        "duration_seconds": 115.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 19.97,
+        "route_length_m": 1329.73
+      },
+      "veh-0083": {
+        "vehicle_type": "car",
+        "duration_seconds": 293.0,
+        "waiting_time_seconds": 20.0,
+        "time_loss_seconds": 59.82,
+        "route_length_m": 3371.42
+      },
+      "veh-0079": {
+        "vehicle_type": "car",
+        "duration_seconds": 385.0,
+        "waiting_time_seconds": 25.0,
+        "time_loss_seconds": 64.81,
+        "route_length_m": 4692.17
+      },
+      "veh-0090": {
+        "vehicle_type": "ev",
+        "duration_seconds": 224.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 24.56,
+        "route_length_m": 3184.43
+      },
+      "veh-0063": {
+        "vehicle_type": "car",
+        "duration_seconds": 644.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 89.82,
+        "route_length_m": 8686.26
+      },
+      "veh-0087": {
+        "vehicle_type": "car",
+        "duration_seconds": 288.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 41.73,
+        "route_length_m": 3795.75
+      },
+      "veh-0076": {
+        "vehicle_type": "car",
+        "duration_seconds": 456.0,
+        "waiting_time_seconds": 26.0,
+        "time_loss_seconds": 84.98,
+        "route_length_m": 6009.22
+      },
+      "veh-0064": {
+        "vehicle_type": "car",
+        "duration_seconds": 664.0,
+        "waiting_time_seconds": 8.0,
+        "time_loss_seconds": 144.85,
+        "route_length_m": 7864.41
+      },
+      "veh-0089": {
+        "vehicle_type": "car",
+        "duration_seconds": 299.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 29.59,
+        "route_length_m": 4094.4
+      },
+      "veh-0091": {
+        "vehicle_type": "car",
+        "duration_seconds": 274.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 22.67,
+        "route_length_m": 4094.0
+      },
+      "veh-0084": {
+        "vehicle_type": "car",
+        "duration_seconds": 380.0,
+        "waiting_time_seconds": 1.0,
+        "time_loss_seconds": 118.81,
+        "route_length_m": 3771.46
+      },
+      "veh-0103": {
+        "vehicle_type": "car",
+        "duration_seconds": 106.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 11.49,
+        "route_length_m": 1389.36
+      },
+      "veh-0075": {
+        "vehicle_type": "ev",
+        "duration_seconds": 532.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 85.04,
+        "route_length_m": 6373.54
+      },
+      "veh-0060": {
+        "vehicle_type": "ev",
+        "duration_seconds": 793.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 100.92,
+        "route_length_m": 9644.02
+      },
+      "veh-0100": {
+        "vehicle_type": "ev",
+        "duration_seconds": 195.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 29.96,
+        "route_length_m": 2276.18
+      },
+      "veh-0111": {
+        "vehicle_type": "car",
+        "duration_seconds": 80.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 14.42,
+        "route_length_m": 974.63
+      },
+      "veh-0097": {
+        "vehicle_type": "car",
+        "duration_seconds": 313.0,
+        "waiting_time_seconds": 63.0,
+        "time_loss_seconds": 102.75,
+        "route_length_m": 3438.59
+      },
+      "veh-0074": {
+        "vehicle_type": "car",
+        "duration_seconds": 684.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 98.24,
+        "route_length_m": 8191.4
+      },
+      "veh-0106": {
+        "vehicle_type": "car",
+        "duration_seconds": 211.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 26.73,
+        "route_length_m": 2656.38
+      },
+      "veh-0096": {
+        "vehicle_type": "car",
+        "duration_seconds": 378.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 58.28,
+        "route_length_m": 4853.45
+      },
+      "veh-0086": {
+        "vehicle_type": "car",
+        "duration_seconds": 554.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 96.83,
+        "route_length_m": 6627.92
+      },
+      "veh-0080": {
+        "vehicle_type": "ev",
+        "duration_seconds": 690.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 87.68,
+        "route_length_m": 7195.89
+      },
+      "veh-0105": {
+        "vehicle_type": "ev",
+        "duration_seconds": 347.0,
+        "waiting_time_seconds": 41.0,
+        "time_loss_seconds": 83.9,
+        "route_length_m": 4209.95
+      },
+      "veh-0085": {
+        "vehicle_type": "ev",
+        "duration_seconds": 649.0,
+        "waiting_time_seconds": 49.0,
+        "time_loss_seconds": 123.46,
+        "route_length_m": 8205.59
+      },
+      "veh-0108": {
+        "vehicle_type": "car",
+        "duration_seconds": 307.0,
+        "waiting_time_seconds": 29.0,
+        "time_loss_seconds": 66.15,
+        "route_length_m": 3529.58
+      },
+      "veh-0082": {
+        "vehicle_type": "car",
+        "duration_seconds": 715.0,
+        "waiting_time_seconds": 1.0,
+        "time_loss_seconds": 88.8,
+        "route_length_m": 8493.66
+      },
+      "veh-0109": {
+        "vehicle_type": "car",
+        "duration_seconds": 320.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 51.45,
+        "route_length_m": 3818.7
+      },
+      "veh-0112": {
+        "vehicle_type": "car",
+        "duration_seconds": 289.0,
+        "waiting_time_seconds": 17.0,
+        "time_loss_seconds": 46.84,
+        "route_length_m": 3538.45
+      },
+      "veh-0110": {
+        "vehicle_type": "ev",
+        "duration_seconds": 325.0,
+        "waiting_time_seconds": 17.0,
+        "time_loss_seconds": 63.5,
+        "route_length_m": 4052.47
+      },
+      "veh-0098": {
+        "vehicle_type": "car",
+        "duration_seconds": 508.0,
+        "waiting_time_seconds": 29.0,
+        "time_loss_seconds": 79.01,
+        "route_length_m": 6008.25
+      },
+      "veh-0088": {
+        "vehicle_type": "car",
+        "duration_seconds": 672.0,
+        "waiting_time_seconds": 22.0,
+        "time_loss_seconds": 161.72,
+        "route_length_m": 6764.36
+      },
+      "veh-0114": {
+        "vehicle_type": "car",
+        "duration_seconds": 313.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 36.18,
+        "route_length_m": 3643.69
+      },
+      "veh-0104": {
+        "vehicle_type": "car",
+        "duration_seconds": 474.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 92.25,
+        "route_length_m": 5754.32
+      },
+      "veh-0115": {
+        "vehicle_type": "ev",
+        "duration_seconds": 320.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 46.25,
+        "route_length_m": 3279.21
+      },
+      "veh-0116": {
+        "vehicle_type": "car",
+        "duration_seconds": 315.0,
+        "waiting_time_seconds": 45.0,
+        "time_loss_seconds": 77.93,
+        "route_length_m": 3235.35
+      },
+      "veh-0092": {
+        "vehicle_type": "car",
+        "duration_seconds": 694.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 100.38,
+        "route_length_m": 8960.41
+      },
+      "veh-0095": {
+        "vehicle_type": "ev",
+        "duration_seconds": 650.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 88.12,
+        "route_length_m": 7038.74
+      },
+      "veh-0102": {
+        "vehicle_type": "car",
+        "duration_seconds": 573.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 105.37,
+        "route_length_m": 6333.87
+      },
+      "veh-0118": {
+        "vehicle_type": "car",
+        "duration_seconds": 372.0,
+        "waiting_time_seconds": 47.0,
+        "time_loss_seconds": 84.38,
+        "route_length_m": 3595.04
+      },
+      "veh-0101": {
+        "vehicle_type": "car",
+        "duration_seconds": 673.0,
+        "waiting_time_seconds": 23.0,
+        "time_loss_seconds": 157.36,
+        "route_length_m": 4322.91
+      },
+      "veh-0117": {
+        "vehicle_type": "car",
+        "duration_seconds": 445.0,
+        "waiting_time_seconds": 29.0,
+        "time_loss_seconds": 79.69,
+        "route_length_m": 5658.07
+      },
+      "veh-0099": {
+        "vehicle_type": "car",
+        "duration_seconds": 809.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 107.92,
+        "route_length_m": 8021.34
+      },
+      "veh-0113": {
+        "vehicle_type": "car",
+        "duration_seconds": 662.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 82.94,
+        "route_length_m": 8606.14
+      },
+      "veh-0107": {
+        "vehicle_type": "car",
+        "duration_seconds": 789.0,
+        "waiting_time_seconds": 86.0,
+        "time_loss_seconds": 176.53,
+        "route_length_m": 8617.27
+      },
+      "veh-0119": {
+        "vehicle_type": "car",
+        "duration_seconds": 632.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 87.71,
+        "route_length_m": 7679.32
+      }
+    },
+    "charging_events": []
+  },
+  "charging_scenario": {
+    "completed_vehicles": 120,
+    "throughput_vehicles_per_hour": 120.0,
+    "average_travel_time_seconds": 488.44166666666666,
+    "average_waiting_time_seconds": 14.55,
+    "average_time_loss_seconds": 82.0181666666667,
+    "average_route_length_m": 5398.314750000001,
+    "completed_electric_vehicles": 24,
+    "electric_average_travel_time_seconds": 827.4166666666666,
+    "electric_average_route_length_m": 8243.537916666666,
+    "charging_event_count": 24,
+    "vehicles_charged": 24,
+    "total_energy_charged_wh": 76026.46999999997,
+    "average_charging_duration_seconds": 119.04166666666667,
+    "vehicle_metrics": {
+      "veh-0007": {
+        "vehicle_type": "car",
+        "duration_seconds": 102.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 18.34,
+        "route_length_m": 1315.69
+      },
+      "veh-0006": {
+        "vehicle_type": "car",
+        "duration_seconds": 131.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 33.5,
+        "route_length_m": 1295.47
+      },
+      "veh-0001": {
+        "vehicle_type": "car",
+        "duration_seconds": 305.0,
+        "waiting_time_seconds": 29.0,
+        "time_loss_seconds": 67.97,
+        "route_length_m": 3723.84
+      },
+      "veh-0004": {
+        "vehicle_type": "car",
+        "duration_seconds": 269.0,
+        "waiting_time_seconds": 5.0,
+        "time_loss_seconds": 38.04,
+        "route_length_m": 3446.41
+      },
+      "veh-0002": {
+        "vehicle_type": "car",
+        "duration_seconds": 359.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 43.43,
+        "route_length_m": 5108.18
+      },
+      "veh-0016": {
+        "vehicle_type": "car",
+        "duration_seconds": 152.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 30.69,
+        "route_length_m": 1870.02
+      },
+      "veh-0003": {
+        "vehicle_type": "car",
+        "duration_seconds": 405.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 80.0,
+        "route_length_m": 2850.36
+      },
+      "veh-0024": {
+        "vehicle_type": "car",
+        "duration_seconds": 101.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 20.02,
+        "route_length_m": 1032.72
+      },
+      "veh-0012": {
+        "vehicle_type": "car",
+        "duration_seconds": 287.0,
+        "waiting_time_seconds": 13.0,
+        "time_loss_seconds": 49.67,
+        "route_length_m": 2829.85
+      },
+      "veh-0029": {
+        "vehicle_type": "car",
+        "duration_seconds": 112.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 12.78,
+        "route_length_m": 1544.09
+      },
+      "veh-0000": {
+        "vehicle_type": "ev",
+        "duration_seconds": 601.0,
+        "waiting_time_seconds": 26.0,
+        "time_loss_seconds": 84.59,
+        "route_length_m": 5858.9
+      },
+      "veh-0014": {
+        "vehicle_type": "car",
+        "duration_seconds": 483.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 58.69,
+        "route_length_m": 6200.0
+      },
+      "veh-0036": {
+        "vehicle_type": "car",
+        "duration_seconds": 165.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 26.67,
+        "route_length_m": 1959.09
+      },
+      "veh-0032": {
+        "vehicle_type": "car",
+        "duration_seconds": 236.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 39.26,
+        "route_length_m": 2351.12
+      },
+      "veh-0011": {
+        "vehicle_type": "car",
+        "duration_seconds": 561.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 73.49,
+        "route_length_m": 7194.66
+      },
+      "veh-0039": {
+        "vehicle_type": "car",
+        "duration_seconds": 157.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 34.62,
+        "route_length_m": 1204.55
+      },
+      "veh-0018": {
+        "vehicle_type": "car",
+        "duration_seconds": 505.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 74.67,
+        "route_length_m": 5964.4
+      },
+      "veh-0023": {
+        "vehicle_type": "car",
+        "duration_seconds": 439.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 91.5,
+        "route_length_m": 5234.95
+      },
+      "veh-0026": {
+        "vehicle_type": "car",
+        "duration_seconds": 413.0,
+        "waiting_time_seconds": 75.0,
+        "time_loss_seconds": 128.95,
+        "route_length_m": 4115.74
+      },
+      "veh-0038": {
+        "vehicle_type": "car",
+        "duration_seconds": 250.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 25.7,
+        "route_length_m": 3407.79
+      },
+      "veh-0013": {
+        "vehicle_type": "car",
+        "duration_seconds": 627.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 103.17,
+        "route_length_m": 8252.17
+      },
+      "veh-0028": {
+        "vehicle_type": "car",
+        "duration_seconds": 404.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 83.11,
+        "route_length_m": 4348.67
+      },
+      "veh-0009": {
+        "vehicle_type": "car",
+        "duration_seconds": 697.0,
+        "waiting_time_seconds": 1.0,
+        "time_loss_seconds": 91.72,
+        "route_length_m": 7403.78
+      },
+      "veh-0037": {
+        "vehicle_type": "car",
+        "duration_seconds": 280.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 46.7,
+        "route_length_m": 3546.54
+      },
+      "veh-0027": {
+        "vehicle_type": "car",
+        "duration_seconds": 461.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 52.98,
+        "route_length_m": 5432.11
+      },
+      "veh-0017": {
+        "vehicle_type": "car",
+        "duration_seconds": 627.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 81.22,
+        "route_length_m": 7177.62
+      },
+      "veh-0034": {
+        "vehicle_type": "car",
+        "duration_seconds": 388.0,
+        "waiting_time_seconds": 45.0,
+        "time_loss_seconds": 112.03,
+        "route_length_m": 4434.1
+      },
+      "veh-0033": {
+        "vehicle_type": "car",
+        "duration_seconds": 405.0,
+        "waiting_time_seconds": 31.0,
+        "time_loss_seconds": 72.25,
+        "route_length_m": 5149.5
+      },
+      "veh-0044": {
+        "vehicle_type": "car",
+        "duration_seconds": 284.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 37.02,
+        "route_length_m": 3939.19
+      },
+      "veh-0046": {
+        "vehicle_type": "car",
+        "duration_seconds": 277.0,
+        "waiting_time_seconds": 2.0,
+        "time_loss_seconds": 46.24,
+        "route_length_m": 3391.04
+      },
+      "veh-0053": {
+        "vehicle_type": "car",
+        "duration_seconds": 173.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 27.46,
+        "route_length_m": 2189.24
+      },
+      "veh-0057": {
+        "vehicle_type": "car",
+        "duration_seconds": 121.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 12.99,
+        "route_length_m": 1628.32
+      },
+      "veh-0019": {
+        "vehicle_type": "car",
+        "duration_seconds": 703.0,
+        "waiting_time_seconds": 25.0,
+        "time_loss_seconds": 117.85,
+        "route_length_m": 9527.63
+      },
+      "veh-0010": {
+        "vehicle_type": "ev",
+        "duration_seconds": 840.0,
+        "waiting_time_seconds": 12.0,
+        "time_loss_seconds": 118.3,
+        "route_length_m": 7935.21
+      },
+      "veh-0052": {
+        "vehicle_type": "car",
+        "duration_seconds": 211.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 24.99,
+        "route_length_m": 2228.88
+      },
+      "veh-0051": {
+        "vehicle_type": "car",
+        "duration_seconds": 228.0,
+        "waiting_time_seconds": 64.0,
+        "time_loss_seconds": 84.42,
+        "route_length_m": 2294.29
+      },
+      "veh-0021": {
+        "vehicle_type": "car",
+        "duration_seconds": 727.0,
+        "waiting_time_seconds": 39.0,
+        "time_loss_seconds": 139.49,
+        "route_length_m": 7977.12
+      },
+      "veh-0042": {
+        "vehicle_type": "car",
+        "duration_seconds": 429.0,
+        "waiting_time_seconds": 33.0,
+        "time_loss_seconds": 76.83,
+        "route_length_m": 5091.16
+      },
+      "veh-0022": {
+        "vehicle_type": "car",
+        "duration_seconds": 736.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 143.34,
+        "route_length_m": 8572.65
+      },
+      "veh-0041": {
+        "vehicle_type": "car",
+        "duration_seconds": 458.0,
+        "waiting_time_seconds": 5.0,
+        "time_loss_seconds": 64.06,
+        "route_length_m": 5199.06
+      },
+      "veh-0043": {
+        "vehicle_type": "car",
+        "duration_seconds": 428.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 63.18,
+        "route_length_m": 4570.88
+      },
+      "veh-0008": {
+        "vehicle_type": "car",
+        "duration_seconds": 955.0,
+        "waiting_time_seconds": 3.0,
+        "time_loss_seconds": 148.62,
+        "route_length_m": 10040.32
+      },
+      "veh-0047": {
+        "vehicle_type": "car",
+        "duration_seconds": 379.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 65.36,
+        "route_length_m": 4419.99
+      },
+      "veh-0005": {
+        "vehicle_type": "ev",
+        "duration_seconds": 1030.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 139.93,
+        "route_length_m": 11329.23
+      },
+      "veh-0025": {
+        "vehicle_type": "ev",
+        "duration_seconds": 735.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 88.55,
+        "route_length_m": 7888.9
+      },
+      "veh-0015": {
+        "vehicle_type": "ev",
+        "duration_seconds": 894.0,
+        "waiting_time_seconds": 90.0,
+        "time_loss_seconds": 185.97,
+        "route_length_m": 8328.87
+      },
+      "veh-0066": {
+        "vehicle_type": "car",
+        "duration_seconds": 181.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 30.32,
+        "route_length_m": 1561.55
+      },
+      "veh-0054": {
+        "vehicle_type": "car",
+        "duration_seconds": 364.0,
+        "waiting_time_seconds": 35.0,
+        "time_loss_seconds": 85.97,
+        "route_length_m": 4465.5
+      },
+      "veh-0069": {
+        "vehicle_type": "car",
+        "duration_seconds": 174.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 29.34,
+        "route_length_m": 1994.78
+      },
+      "veh-0050": {
+        "vehicle_type": "ev",
+        "duration_seconds": 486.0,
+        "waiting_time_seconds": 43.0,
+        "time_loss_seconds": 88.23,
+        "route_length_m": 4067.06
+      },
+      "veh-0030": {
+        "vehicle_type": "ev",
+        "duration_seconds": 795.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 95.43,
+        "route_length_m": 7607.42
+      },
+      "veh-0072": {
+        "vehicle_type": "car",
+        "duration_seconds": 169.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 43.83,
+        "route_length_m": 1636.96
+      },
+      "veh-0049": {
+        "vehicle_type": "car",
+        "duration_seconds": 518.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 91.13,
+        "route_length_m": 6254.66
+      },
+      "veh-0068": {
+        "vehicle_type": "car",
+        "duration_seconds": 233.0,
+        "waiting_time_seconds": 78.0,
+        "time_loss_seconds": 104.56,
+        "route_length_m": 1969.3
+      },
+      "veh-0020": {
+        "vehicle_type": "ev",
+        "duration_seconds": 985.0,
+        "waiting_time_seconds": 2.0,
+        "time_loss_seconds": 161.06,
+        "route_length_m": 10645.91
+      },
+      "veh-0056": {
+        "vehicle_type": "car",
+        "duration_seconds": 465.0,
+        "waiting_time_seconds": 17.0,
+        "time_loss_seconds": 95.01,
+        "route_length_m": 5743.04
+      },
+      "veh-0031": {
+        "vehicle_type": "car",
+        "duration_seconds": 845.0,
+        "waiting_time_seconds": 1.0,
+        "time_loss_seconds": 164.13,
+        "route_length_m": 10006.09
+      },
+      "veh-0062": {
+        "vehicle_type": "car",
+        "duration_seconds": 389.0,
+        "waiting_time_seconds": 61.0,
+        "time_loss_seconds": 94.01,
+        "route_length_m": 4659.06
+      },
+      "veh-0048": {
+        "vehicle_type": "car",
+        "duration_seconds": 634.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 99.67,
+        "route_length_m": 6961.59
+      },
+      "veh-0058": {
+        "vehicle_type": "car",
+        "duration_seconds": 519.0,
+        "waiting_time_seconds": 43.0,
+        "time_loss_seconds": 115.03,
+        "route_length_m": 6524.04
+      },
+      "veh-0061": {
+        "vehicle_type": "car",
+        "duration_seconds": 489.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 75.64,
+        "route_length_m": 5103.05
+      },
+      "veh-0073": {
+        "vehicle_type": "car",
+        "duration_seconds": 310.0,
+        "waiting_time_seconds": 3.0,
+        "time_loss_seconds": 45.2,
+        "route_length_m": 4152.58
+      },
+      "veh-0035": {
+        "vehicle_type": "ev",
+        "duration_seconds": 888.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 127.81,
+        "route_length_m": 9881.65
+      },
+      "veh-0081": {
+        "vehicle_type": "car",
+        "duration_seconds": 198.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 37.19,
+        "route_length_m": 2305.33
+      },
+      "veh-0093": {
+        "vehicle_type": "car",
+        "duration_seconds": 60.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 13.24,
+        "route_length_m": 699.15
+      },
+      "veh-0059": {
+        "vehicle_type": "car",
+        "duration_seconds": 581.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 102.29,
+        "route_length_m": 6684.63
+      },
+      "veh-0071": {
+        "vehicle_type": "car",
+        "duration_seconds": 407.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 78.85,
+        "route_length_m": 4601.38
+      },
+      "veh-0078": {
+        "vehicle_type": "car",
+        "duration_seconds": 302.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 49.79,
+        "route_length_m": 3465.97
+      },
+      "veh-0067": {
+        "vehicle_type": "car",
+        "duration_seconds": 478.0,
+        "waiting_time_seconds": 22.0,
+        "time_loss_seconds": 75.3,
+        "route_length_m": 6241.64
+      },
+      "veh-0077": {
+        "vehicle_type": "car",
+        "duration_seconds": 348.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 56.12,
+        "route_length_m": 3038.09
+      },
+      "veh-0094": {
+        "vehicle_type": "car",
+        "duration_seconds": 114.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 19.98,
+        "route_length_m": 1329.73
+      },
+      "veh-0083": {
+        "vehicle_type": "car",
+        "duration_seconds": 293.0,
+        "waiting_time_seconds": 22.0,
+        "time_loss_seconds": 60.05,
+        "route_length_m": 3371.42
+      },
+      "veh-0079": {
+        "vehicle_type": "car",
+        "duration_seconds": 385.0,
+        "waiting_time_seconds": 22.0,
+        "time_loss_seconds": 64.07,
+        "route_length_m": 4692.17
+      },
+      "veh-0064": {
+        "vehicle_type": "car",
+        "duration_seconds": 618.0,
+        "waiting_time_seconds": 3.0,
+        "time_loss_seconds": 96.46,
+        "route_length_m": 7864.41
+      },
+      "veh-0063": {
+        "vehicle_type": "car",
+        "duration_seconds": 646.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 90.89,
+        "route_length_m": 8686.26
+      },
+      "veh-0087": {
+        "vehicle_type": "car",
+        "duration_seconds": 290.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 43.17,
+        "route_length_m": 3795.75
+      },
+      "veh-0076": {
+        "vehicle_type": "car",
+        "duration_seconds": 458.0,
+        "waiting_time_seconds": 27.0,
+        "time_loss_seconds": 86.65,
+        "route_length_m": 6009.22
+      },
+      "veh-0065": {
+        "vehicle_type": "ev",
+        "duration_seconds": 636.0,
+        "waiting_time_seconds": 1.0,
+        "time_loss_seconds": 70.14,
+        "route_length_m": 6695.33
+      },
+      "veh-0040": {
+        "vehicle_type": "ev",
+        "duration_seconds": 1014.0,
+        "waiting_time_seconds": 34.0,
+        "time_loss_seconds": 145.0,
+        "route_length_m": 9358.52
+      },
+      "veh-0089": {
+        "vehicle_type": "car",
+        "duration_seconds": 299.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 29.36,
+        "route_length_m": 4094.4
+      },
+      "veh-0091": {
+        "vehicle_type": "car",
+        "duration_seconds": 273.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 22.37,
+        "route_length_m": 4094.0
+      },
+      "veh-0084": {
+        "vehicle_type": "car",
+        "duration_seconds": 379.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 117.76,
+        "route_length_m": 3771.46
+      },
+      "veh-0070": {
+        "vehicle_type": "ev",
+        "duration_seconds": 591.0,
+        "waiting_time_seconds": 31.0,
+        "time_loss_seconds": 110.07,
+        "route_length_m": 5182.76
+      },
+      "veh-0103": {
+        "vehicle_type": "car",
+        "duration_seconds": 105.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 10.8,
+        "route_length_m": 1389.36
+      },
+      "veh-0111": {
+        "vehicle_type": "car",
+        "duration_seconds": 82.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 15.99,
+        "route_length_m": 974.63
+      },
+      "veh-0045": {
+        "vehicle_type": "ev",
+        "duration_seconds": 1077.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 141.38,
+        "route_length_m": 11559.85
+      },
+      "veh-0097": {
+        "vehicle_type": "car",
+        "duration_seconds": 315.0,
+        "waiting_time_seconds": 67.0,
+        "time_loss_seconds": 105.04,
+        "route_length_m": 3438.59
+      },
+      "veh-0074": {
+        "vehicle_type": "car",
+        "duration_seconds": 685.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 97.97,
+        "route_length_m": 8191.4
+      },
+      "veh-0106": {
+        "vehicle_type": "car",
+        "duration_seconds": 209.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 27.77,
+        "route_length_m": 2656.38
+      },
+      "veh-0096": {
+        "vehicle_type": "car",
+        "duration_seconds": 374.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 54.6,
+        "route_length_m": 4853.45
+      },
+      "veh-0090": {
+        "vehicle_type": "ev",
+        "duration_seconds": 473.0,
+        "waiting_time_seconds": 1.0,
+        "time_loss_seconds": 43.97,
+        "route_length_m": 4680.0
+      },
+      "veh-0086": {
+        "vehicle_type": "car",
+        "duration_seconds": 554.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 94.59,
+        "route_length_m": 6627.92
+      },
+      "veh-0100": {
+        "vehicle_type": "ev",
+        "duration_seconds": 400.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 41.31,
+        "route_length_m": 3120.26
+      },
+      "veh-0055": {
+        "vehicle_type": "ev",
+        "duration_seconds": 1080.0,
+        "waiting_time_seconds": 5.0,
+        "time_loss_seconds": 139.17,
+        "route_length_m": 12225.49
+      },
+      "veh-0108": {
+        "vehicle_type": "car",
+        "duration_seconds": 308.0,
+        "waiting_time_seconds": 29.0,
+        "time_loss_seconds": 67.43,
+        "route_length_m": 3529.58
+      },
+      "veh-0082": {
+        "vehicle_type": "car",
+        "duration_seconds": 715.0,
+        "waiting_time_seconds": 2.0,
+        "time_loss_seconds": 88.34,
+        "route_length_m": 8493.66
+      },
+      "veh-0112": {
+        "vehicle_type": "car",
+        "duration_seconds": 288.0,
+        "waiting_time_seconds": 17.0,
+        "time_loss_seconds": 46.1,
+        "route_length_m": 3538.45
+      },
+      "veh-0109": {
+        "vehicle_type": "car",
+        "duration_seconds": 334.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 64.9,
+        "route_length_m": 3818.7
+      },
+      "veh-0098": {
+        "vehicle_type": "car",
+        "duration_seconds": 509.0,
+        "waiting_time_seconds": 31.0,
+        "time_loss_seconds": 80.28,
+        "route_length_m": 6008.25
+      },
+      "veh-0088": {
+        "vehicle_type": "car",
+        "duration_seconds": 666.0,
+        "waiting_time_seconds": 19.0,
+        "time_loss_seconds": 154.73,
+        "route_length_m": 6764.36
+      },
+      "veh-0114": {
+        "vehicle_type": "car",
+        "duration_seconds": 315.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 36.52,
+        "route_length_m": 3643.69
+      },
+      "veh-0060": {
+        "vehicle_type": "ev",
+        "duration_seconds": 1132.0,
+        "waiting_time_seconds": 75.0,
+        "time_loss_seconds": 196.2,
+        "route_length_m": 11139.59
+      },
+      "veh-0104": {
+        "vehicle_type": "car",
+        "duration_seconds": 474.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 91.99,
+        "route_length_m": 5754.32
+      },
+      "veh-0116": {
+        "vehicle_type": "car",
+        "duration_seconds": 314.0,
+        "waiting_time_seconds": 44.0,
+        "time_loss_seconds": 77.41,
+        "route_length_m": 3235.35
+      },
+      "veh-0092": {
+        "vehicle_type": "car",
+        "duration_seconds": 702.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 108.39,
+        "route_length_m": 8960.41
+      },
+      "veh-0085": {
+        "vehicle_type": "ev",
+        "duration_seconds": 829.0,
+        "waiting_time_seconds": 18.0,
+        "time_loss_seconds": 105.16,
+        "route_length_m": 9304.2
+      },
+      "veh-0102": {
+        "vehicle_type": "car",
+        "duration_seconds": 576.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 106.35,
+        "route_length_m": 6333.87
+      },
+      "veh-0118": {
+        "vehicle_type": "car",
+        "duration_seconds": 373.0,
+        "waiting_time_seconds": 42.0,
+        "time_loss_seconds": 84.28,
+        "route_length_m": 3595.04
+      },
+      "veh-0101": {
+        "vehicle_type": "car",
+        "duration_seconds": 663.0,
+        "waiting_time_seconds": 18.0,
+        "time_loss_seconds": 147.42,
+        "route_length_m": 4322.91
+      },
+      "veh-0117": {
+        "vehicle_type": "car",
+        "duration_seconds": 449.0,
+        "waiting_time_seconds": 28.0,
+        "time_loss_seconds": 85.03,
+        "route_length_m": 5658.07
+      },
+      "veh-0105": {
+        "vehicle_type": "ev",
+        "duration_seconds": 656.0,
+        "waiting_time_seconds": 110.0,
+        "time_loss_seconds": 176.26,
+        "route_length_m": 5705.52
+      },
+      "veh-0110": {
+        "vehicle_type": "ev",
+        "duration_seconds": 609.0,
+        "waiting_time_seconds": 87.0,
+        "time_loss_seconds": 141.44,
+        "route_length_m": 5151.08
+      },
+      "veh-0075": {
+        "vehicle_type": "ev",
+        "duration_seconds": 1141.0,
+        "waiting_time_seconds": 17.0,
+        "time_loss_seconds": 142.28,
+        "route_length_m": 12550.26
+      },
+      "veh-0099": {
+        "vehicle_type": "car",
+        "duration_seconds": 809.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 106.74,
+        "route_length_m": 8021.34
+      },
+      "veh-0113": {
+        "vehicle_type": "car",
+        "duration_seconds": 665.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 85.51,
+        "route_length_m": 8606.14
+      },
+      "veh-0080": {
+        "vehicle_type": "ev",
+        "duration_seconds": 1176.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 122.89,
+        "route_length_m": 10994.52
+      },
+      "veh-0107": {
+        "vehicle_type": "car",
+        "duration_seconds": 790.0,
+        "waiting_time_seconds": 80.0,
+        "time_loss_seconds": 176.61,
+        "route_length_m": 8617.27
+      },
+      "veh-0095": {
+        "vehicle_type": "ev",
+        "duration_seconds": 985.0,
+        "waiting_time_seconds": 3.0,
+        "time_loss_seconds": 123.58,
+        "route_length_m": 9415.07
+      },
+      "veh-0119": {
+        "vehicle_type": "car",
+        "duration_seconds": 632.0,
+        "waiting_time_seconds": 0.0,
+        "time_loss_seconds": 88.01,
+        "route_length_m": 7679.32
+      },
+      "veh-0115": {
+        "vehicle_type": "ev",
+        "duration_seconds": 805.0,
+        "waiting_time_seconds": 110.0,
+        "time_loss_seconds": 190.26,
+        "route_length_m": 7219.31
+      }
+    },
+    "charging_events": [
+      {
+        "station_id": "CS_S0007",
+        "vehicle_id": "veh-0000",
+        "energy_charged_wh": 3166.67,
+        "duration_seconds": 119.0
+      },
+      {
+        "station_id": "CS_S0007",
+        "vehicle_id": "veh-0010",
+        "energy_charged_wh": 3166.67,
+        "duration_seconds": 119.0
+      },
+      {
+        "station_id": "CS_S0007",
+        "vehicle_id": "veh-0025",
+        "energy_charged_wh": 3166.67,
+        "duration_seconds": 119.0
+      },
+      {
+        "station_id": "CS_S0007",
+        "vehicle_id": "veh-0005",
+        "energy_charged_wh": 3166.67,
+        "duration_seconds": 119.0
+      },
+      {
+        "station_id": "CS_S0007",
+        "vehicle_id": "veh-0015",
+        "energy_charged_wh": 3166.67,
+        "duration_seconds": 119.0
+      },
+      {
+        "station_id": "CS_S0007",
+        "vehicle_id": "veh-0030",
+        "energy_charged_wh": 3166.67,
+        "duration_seconds": 119.0
+      },
+      {
+        "station_id": "CS_S0007",
+        "vehicle_id": "veh-0020",
+        "energy_charged_wh": 3166.67,
+        "duration_seconds": 119.0
+      },
+      {
+        "station_id": "CS_S0007",
+        "vehicle_id": "veh-0050",
+        "energy_charged_wh": 3166.67,
+        "duration_seconds": 119.0
+      },
+      {
+        "station_id": "CS_S0007",
+        "vehicle_id": "veh-0035",
+        "energy_charged_wh": 3166.67,
+        "duration_seconds": 119.0
+      },
+      {
+        "station_id": "CS_S0007",
+        "vehicle_id": "veh-0045",
+        "energy_charged_wh": 3166.67,
+        "duration_seconds": 119.0
+      },
+      {
+        "station_id": "CS_S0007",
+        "vehicle_id": "veh-0040",
+        "energy_charged_wh": 3166.67,
+        "duration_seconds": 119.0
+      },
+      {
+        "station_id": "CS_S0007",
+        "vehicle_id": "veh-0070",
+        "energy_charged_wh": 3166.67,
+        "duration_seconds": 119.0
+      },
+      {
+        "station_id": "CS_S0007",
+        "vehicle_id": "veh-0065",
+        "energy_charged_wh": 3166.67,
+        "duration_seconds": 119.0
+      },
+      {
+        "station_id": "CS_S0007",
+        "vehicle_id": "veh-0055",
+        "energy_charged_wh": 3166.67,
+        "duration_seconds": 119.0
+      },
+      {
+        "station_id": "CS_S0007",
+        "vehicle_id": "veh-0090",
+        "energy_charged_wh": 3193.06,
+        "duration_seconds": 120.0
+      },
+      {
+        "station_id": "CS_S0007",
+        "vehicle_id": "veh-0085",
+        "energy_charged_wh": 3166.67,
+        "duration_seconds": 119.0
+      },
+      {
+        "station_id": "CS_S0007",
+        "vehicle_id": "veh-0060",
+        "energy_charged_wh": 3166.67,
+        "duration_seconds": 119.0
+      },
+      {
+        "station_id": "CS_S0007",
+        "vehicle_id": "veh-0100",
+        "energy_charged_wh": 3166.67,
+        "duration_seconds": 119.0
+      },
+      {
+        "station_id": "CS_S0007",
+        "vehicle_id": "veh-0075",
+        "energy_charged_wh": 3166.67,
+        "duration_seconds": 119.0
+      },
+      {
+        "station_id": "CS_S0007",
+        "vehicle_id": "veh-0110",
+        "energy_charged_wh": 3166.67,
+        "duration_seconds": 119.0
+      },
+      {
+        "station_id": "CS_S0007",
+        "vehicle_id": "veh-0105",
+        "energy_charged_wh": 3166.67,
+        "duration_seconds": 119.0
+      },
+      {
+        "station_id": "CS_S0007",
+        "vehicle_id": "veh-0080",
+        "energy_charged_wh": 3166.67,
+        "duration_seconds": 119.0
+      },
+      {
+        "station_id": "CS_S0007",
+        "vehicle_id": "veh-0095",
+        "energy_charged_wh": 3166.67,
+        "duration_seconds": 119.0
+      },
+      {
+        "station_id": "CS_S0007",
+        "vehicle_id": "veh-0115",
+        "energy_charged_wh": 3166.67,
+        "duration_seconds": 119.0
+      }
+    ]
+  },
+  "comparison_charging_minus_baseline": {
+    "average_travel_time_delta_seconds": 66.86666666666667,
+    "average_waiting_time_delta_seconds": 3.783333333333333,
+    "completed_vehicles_delta": 0,
+    "electric_average_trip_time_delta_seconds": 334.4583333333333,
+    "electric_average_detour_m": 2392.61875
+  },
+  "simulator_steps": {
+    "baseline": 2418,
+    "charging_scenario": 2531
+  }
+}
