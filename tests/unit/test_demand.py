@@ -21,6 +21,10 @@ def test_demand_validation(sample_graph):
         generate_demand(sample_graph, -1)
     with pytest.raises(ValueError, match="graph nodes"):
         generate_demand(type(sample_graph)(), 1)
+    with pytest.raises(ValueError, match="must be finite"):
+        generate_demand(sample_graph, 1, centres=[(13.0, 80.0, float("nan"))])
+    with pytest.raises(ValueError, match="must be finite"):
+        generate_demand(sample_graph, 1, cluster_sigma_degrees=float("nan"))
 
 
 def test_demand_summary_marks_synthetic(sample_graph):

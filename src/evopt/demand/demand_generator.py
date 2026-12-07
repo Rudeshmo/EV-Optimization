@@ -56,13 +56,23 @@ def generate_demand(
         raise ValueError("Cannot generate demand without graph nodes.")
     if not centres:
         raise ValueError("At least one activity centre is required.")
-    if cluster_sigma_degrees < 0:
-        raise ValueError("cluster_sigma_degrees must be non-negative.")
+    if not np.isfinite(cluster_sigma_degrees) or cluster_sigma_degrees < 0:
+        raise ValueError("cluster_sigma_degrees must be finite and non-negative.")
     low, high = charging_kwh_range
-    if low <= 0 or high < low:
+    if not np.isfinite([low, high]).all() or low <= 0 or high < low:
         raise ValueError("charging_kwh_range must be positive and ordered.")
 
-    probabilities = np.asarray([centre[2] for centre in centres], dtype=float)
+    centre_values = np.asarray(centres, dtype=float)
+    if centre_values.ndim != 2 or centre_values.shape[1] != 3:
+        raise ValueError("Each centre must contain latitude, longitude, and probability.")
+    if not np.isfinite(centre_values).all():
+        raise ValueError("Activity centre coordinates and probabilities must be finite.")
+    if (
+        np.any(np.abs(centre_values[:, 0]) > 90)
+        or np.any(np.abs(centre_values[:, 1]) > 180)
+    ):
+        raise ValueError("Activity centre coordinates must be valid latitude/longitude values.")
+    probabilities = centre_values[:, 2].copy()
     if np.any(probabilities < 0) or probabilities.sum() <= 0:
         raise ValueError("Centre probabilities must be non-negative with a positive sum.")
     probabilities /= probabilities.sum()
@@ -74,7 +84,7 @@ def generate_demand(
     points: list[DemandPoint] = []
     for index in range(count):
         centre_index = int(rng.choice(len(centres), p=probabilities))
-        centre_lat, centre_lon, _ = centres[centre_index]
+        centre_lat, centre_lon = centre_values[centre_index, :2]
         sampled_lat = centre_lat + rng.normal(0, cluster_sigma_degrees)
         sampled_lon = centre_lon + rng.normal(0, cluster_sigma_degrees)
         node_index = _haversine_nearest(

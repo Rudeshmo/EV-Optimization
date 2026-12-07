@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import math
+
 import networkx as nx
 
 from evopt.core.exceptions import GraphValidationError
@@ -18,19 +20,42 @@ def validate_graph(graph: nx.Graph, *, require_edges: bool = True) -> dict[str, 
     if require_edges and graph.number_of_edges() == 0:
         raise GraphValidationError("Road graph contains no road edges.")
 
-    missing_coordinates = [
-        node_id
-        for node_id, attrs in graph.nodes(data=True)
-        if "x" not in attrs or "y" not in attrs
-    ]
-    if missing_coordinates:
+    invalid_coordinates: list[object] = []
+    for node_id, attrs in graph.nodes(data=True):
+        try:
+            longitude = float(attrs["x"])
+            latitude = float(attrs["y"])
+        except (KeyError, TypeError, ValueError):
+            invalid_coordinates.append(node_id)
+            continue
+        if (
+            not math.isfinite(longitude)
+            or not math.isfinite(latitude)
+            or not -180 <= longitude <= 180
+            or not -90 <= latitude <= 90
+        ):
+            invalid_coordinates.append(node_id)
+    if invalid_coordinates:
         raise GraphValidationError(
-            f"{len(missing_coordinates)} graph nodes are missing OSM x/y coordinates."
+            f"{len(invalid_coordinates)} graph nodes have missing or invalid OSM coordinates."
         )
 
-    edge_attributes = {
-        key for _, _, attrs in graph.edges(data=True) for key in attrs
-    }
+    invalid_edges: list[tuple[object, object]] = []
+    edge_attributes: set[str] = set()
+    for start, end, attrs in graph.edges(data=True):
+        edge_attributes.update(attrs)
+        try:
+            length = float(attrs["length"])
+        except (KeyError, TypeError, ValueError):
+            invalid_edges.append((start, end))
+            continue
+        if not math.isfinite(length) or length <= 0 or not attrs.get("highway"):
+            invalid_edges.append((start, end))
+    if invalid_edges:
+        raise GraphValidationError(
+            f"{len(invalid_edges)} road edges have missing highway tags or invalid lengths."
+        )
+
     return {
         "nodes": graph.number_of_nodes(),
         "edges": graph.number_of_edges(),

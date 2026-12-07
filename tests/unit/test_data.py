@@ -25,8 +25,20 @@ def test_graph_validation_rejects_missing_coordinates():
     graph = nx.Graph()
     graph.add_node("x")
     graph.add_edge("x", "y")
-    with pytest.raises(GraphValidationError, match="missing OSM x/y"):
+    with pytest.raises(GraphValidationError, match="missing or invalid OSM coordinates"):
         validate_graph(graph)
+
+
+def test_graph_validation_rejects_non_finite_coordinates(sample_graph):
+    sample_graph.nodes[1]["x"] = float("nan")
+    with pytest.raises(GraphValidationError, match="invalid OSM coordinates"):
+        validate_graph(sample_graph)
+
+
+def test_graph_validation_rejects_invalid_road_lengths(sample_graph):
+    sample_graph[1][2][0]["length"] = float("inf")
+    with pytest.raises(GraphValidationError, match="invalid lengths"):
+        validate_graph(sample_graph)
 
 
 def test_largest_component_uses_strong_connectivity(sample_graph):

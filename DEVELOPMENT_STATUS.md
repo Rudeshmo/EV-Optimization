@@ -25,7 +25,7 @@ Overall estimate: 25% (Phases 1 and 2 complete).
 - Generated local synthetic demand at `data/demand/synthetic_demand.csv`: 250 points, seed 42, total estimated charging demand 8,606.548 kWh. These data files are ignored by Git.
 - Qiskit, Qiskit Aer, OR-Tools, Streamlit, Folium, Plotly, sumolib, and TraCI are not installed in the project environment.
 - `sumo` command is not available on PATH.
-- The current workspace has no Git repository or remote configured. GitHub app search found no installed repository named `EV-Optimization`; a remote destination is still needed for pushes.
+- Git remote: `https://github.com/Rudeshmo/EV-Optimization.git`; pushes use the account-connected Git credential helper.
 
 ## Known issues and limitations
 
@@ -34,6 +34,14 @@ Overall estimate: 25% (Phases 1 and 2 complete).
 - SUMO is a separate system installation and is currently unavailable.
 - The current extract uses the OSM geocoded Chennai city bounding box (12.8519771–13.2351580 N, 80.1339233–80.3328982 E); it is a practical urban-area subset, not the full Greater Chennai metropolitan region.
 - OSM data timestamp: 2026-12-05T21:22:02Z. Source: OpenStreetMap via the public Asia Overpass mirror; attribution is documented in `docs/data_sources.md`.
+
+## Test results
+
+- Phase 2 unit suite: 12 passed (`.venv/Scripts/python.exe -m pytest -q`).
+- `compileall` passed for `src`, `scripts`, and `tests`.
+- Live cached GraphML smoke check passed: 126,367 nodes, 313,079 edges; every node has valid finite geographic coordinates and every road edge has a positive finite length and `highway` tag.
+- Re-generated seeded demand on the downloaded graph: 250 synthetic points, 201 unique snapped network nodes, total estimated charging demand 8,606.548 kWh.
+- `git diff --check` passed. Credential-like assignment scan found no matches in tracked source/config files.
 
 ## Commands
 
