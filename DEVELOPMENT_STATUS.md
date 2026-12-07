@@ -58,9 +58,9 @@ Overall estimate: 100% (Phases 1–8 complete).
 - Phase 6 verification: 50 tests passed, including live SUMO/TraCI smoke coverage; Ruff, `compileall`, and `git diff --check` passed. The 152 Qiskit/Aer dependency deprecation warnings remain.
 - Phase 7 app smoke check: `AppTest` ran `app/main.py` and each of the seven dashboard pages without exceptions. Ruff and `compileall` passed; the local Streamlit preview rendered the full Chennai demand heatmap and selected charging sites.
 - Phase 8 geography tests cover OSM boundary selection, point-catchment radius, study-box filtering, polygon precedence, unique locality assignment, actual graph-node coordinate use, same-locality landmark association, and the 800 m landmark limit.
-- Final regression suite: 63 passed, 1 skipped. The skipped SUMO integration test requires an installed SUMO executable. Ruff passed; AppTest ran the main app and all seven dashboard pages without exceptions. A final demand-page smoke check showed all ten locality options.
+- Phase 8 regression before native SUMO installation: 63 passed, 1 skipped because the SUMO executable was unavailable. Ruff passed; AppTest ran the main app and all seven dashboard pages without exceptions. A final demand-page smoke check showed all ten locality options.
 - Regenerated seeded demand from the expanded local OSM road graph. All 250 rows have a selected locality, coordinates equal their stored road-node coordinates, and no demand estimate is presented as measured EV activity.
-- After installing SUMO 1.29.0, the SUMO integration test passed: 1 passed (`.venv/Scripts/python.exe -m pytest -q tests/integration/test_sumo_pipeline.py -rs`).
+- Post-install full regression: 64 passed, no skips (`.venv/Scripts/python.exe -m pytest -q`) with SUMO 1.29.0 available. The 152 Qiskit/Aer deprecation warnings remain.
 
 ## Commands
 
