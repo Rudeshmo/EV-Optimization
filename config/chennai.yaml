@@ -1,0 +1,7 @@
+study_area: "Chennai, Tamil Nadu, India"
+network_type: drive
+osm_cache_dir: data/networks
+offline: false
+simplify: true
+# OSMnx bbox order: west, south, east, north. Set to null to use the named study area.
+bbox: null

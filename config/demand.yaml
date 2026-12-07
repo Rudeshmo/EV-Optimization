@@ -1,0 +1,5 @@
+synthetic: true
+count: 250
+seed: 42
+cluster_sigma_degrees: 0.035
+charging_kwh_range: [8.0, 60.0]

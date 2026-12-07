@@ -27,3 +27,4 @@ data/scenarios/*
 !data/scenarios/.gitkeep
 data/results/*
 !data/results/.gitkeep
+cache/

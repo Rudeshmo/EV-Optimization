@@ -6,11 +6,13 @@ The project is being delivered phase by phase. Results are labeled by their sour
 
 ## Status
 
-Phase 1 (repository and environment setup) is in progress. See [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md).
+Phase 2 (road network and synthetic demand) is implemented. See [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md) for progress and limitations.
 
 ## Quick start
 
-Python 3.11 is the target runtime. Create a virtual environment, install `requirements.txt`, then run `streamlit run app/main.py` after the dashboard phase is complete. SUMO is installed separately from Python packages; see `docs/installation.md` once available.
+Python 3.11 is the target runtime. Create a virtual environment and install `requirements.txt`; then run `streamlit run app/main.py` after the dashboard phase is complete. SUMO is installed separately from Python packages; see `docs/installation.md` once available.
+
+To acquire a road graph, run `python scripts/download_network.py`. The graph is cached under `data/networks/`; use `--offline` to load only a prior cache. Synthetic demand can be generated with `python scripts/generate_demand.py --count 250 --seed 42` after a graph has been cached. Synthetic records are explicitly flagged as synthetic.
 
 ## Project layout
 
