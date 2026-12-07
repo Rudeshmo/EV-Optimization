@@ -16,12 +16,17 @@ def main() -> None:
     parser.add_argument("--cache-dir", type=Path, default=Path("data/networks"))
     parser.add_argument("--offline", action="store_true")
     parser.add_argument(
+        "--refresh",
+        action="store_true",
+        help="Download and validate a new graph even when a cached GraphML file exists.",
+    )
+    parser.add_argument(
         "--bbox",
         nargs=4,
         type=float,
         metavar=("WEST", "SOUTH", "EAST", "NORTH"),
-        default=(80.1339233, 12.8519771, 80.3328982, 13.2351580),
-        help="OSMnx bounding box; defaults to the OSM Chennai city boundary extent.",
+        default=(80.05, 12.82, 80.36, 13.27),
+        help="OSMnx bounding box; defaults to Chennai study areas including Tambaram.",
     )
     parser.add_argument(
         "--overpass-url", default="https://ovp.dresel.systems/api-as",
@@ -40,6 +45,7 @@ def main() -> None:
         overpass_url=args.overpass_url,
         http_user_agent=args.user_agent,
         overpass_rate_limit=False,
+        refresh=args.refresh,
     )
     print({"validation": validate_graph(graph), "statistics": graph_statistics(graph)})
 

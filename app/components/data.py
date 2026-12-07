@@ -22,25 +22,57 @@ from evopt.optimization.objectives import PlacementProblem, build_placement_prob
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 GRAPH_PATH = PROJECT_ROOT / "data/networks/chennai_tamil_nadu_india_drive.graphml"
 DEMAND_PATH = PROJECT_ROOT / "data/demand/synthetic_demand.csv"
+LOCALITIES_PATH = PROJECT_ROOT / "data/processed/chennai_localities.geojson"
 RESULTS_PATH = PROJECT_ROOT / "experiments/results"
 
 
 def missing_data_paths() -> list[Path]:
-    return [path for path in (GRAPH_PATH, DEMAND_PATH) if not path.is_file()]
+    return [path for path in (GRAPH_PATH, DEMAND_PATH, LOCALITIES_PATH) if not path.is_file()]
 
 
 def require_local_data() -> None:
     missing = missing_data_paths()
-    if not missing:
+    if missing:
+        st.warning("The local Chennai network, OSM locality boundaries, or synthetic demand data is missing.")
+        st.write("From the repository root, run these commands to download and prepare the demo data:")
+        network_command = (
+            "python scripts/download_network.py --refresh"
+            if GRAPH_PATH.is_file()
+            else "python scripts/download_network.py"
+        )
+        st.code(
+            f"{network_command}\n"
+            "python scripts/download_localities.py\n"
+            "python scripts/download_landmarks.py\n"
+            "python scripts/generate_demand.py --count 250 --seed 42",
+            language="powershell",
+        )
+        st.caption("The downloaded OSM and generated files remain local and are not committed to Git.")
+        st.stop()
+    require_geographic_demand_schema()
+
+
+def has_geographic_demand_schema() -> bool:
+    """Whether the cached demand rows include verified locality labels."""
+    if not DEMAND_PATH.is_file():
+        return False
+    columns = set(pd.read_csv(DEMAND_PATH, nrows=0).columns)
+    return {"locality", "nearest_landmark"}.issubset(columns)
+
+
+def require_geographic_demand_schema() -> None:
+    """Stop the dashboard from presenting legacy demand IDs as locations."""
+    if has_geographic_demand_schema():
         return
-    st.warning("The local Chennai network or synthetic demand data is missing.")
-    st.write("From the repository root, run these commands to download and prepare the demo data:")
+    st.warning("The cached demand file predates OSM locality labels.")
+    st.write("Rebuild it with the verified Chennai geography cache:")
     st.code(
-        "python scripts/download_network.py\n"
+        "python scripts/download_network.py --refresh  # for an older cached graph\n"
+        "python scripts/download_localities.py\n"
+        "python scripts/download_landmarks.py\n"
         "python scripts/generate_demand.py --count 250 --seed 42",
         language="powershell",
     )
-    st.caption("The downloaded OSM and generated files remain local and are not committed to Git.")
     st.stop()
 
 
@@ -55,7 +87,14 @@ def get_graph() -> nx.MultiDiGraph:
 def get_demand_frame() -> pd.DataFrame:
     if not DEMAND_PATH.is_file():
         raise FileNotFoundError(f"Demand file not found: {DEMAND_PATH}")
-    frame = pd.read_csv(DEMAND_PATH, dtype={"network_node": "string"})
+    frame = pd.read_csv(
+        DEMAND_PATH,
+        dtype={
+            "network_node": "string",
+            "landmark_osm_type": "string",
+            "landmark_osm_id": "string",
+        },
+    )
     required = {
         "demand_id",
         "latitude",
@@ -68,7 +107,28 @@ def get_demand_frame() -> pd.DataFrame:
     missing = required - set(frame.columns)
     if missing:
         raise ValueError(f"Demand file is missing columns: {', '.join(sorted(missing))}")
+    geographic = {"locality", "nearest_landmark"}
+    missing_geography = geographic - set(frame.columns)
+    if missing_geography:
+        raise ValueError(
+            "Demand file has no verified locality labels. Regenerate it with "
+            "`python scripts/download_localities.py` and `python scripts/generate_demand.py`."
+        )
+    frame["locality"] = frame["locality"].fillna("").astype(str)
+    frame["nearest_landmark"] = frame["nearest_landmark"].fillna("").astype(str)
     return frame
+
+
+@st.cache_data(show_spinner=False)
+def get_locality_features() -> list[dict[str, object]]:
+    """Load cached OSM locality geometries and marked study catchments."""
+    if not LOCALITIES_PATH.is_file():
+        return []
+    with LOCALITIES_PATH.open(encoding="utf-8") as handle:
+        collection = json.load(handle)
+    if collection.get("type") != "FeatureCollection":
+        raise ValueError("Chennai locality cache is not a GeoJSON FeatureCollection.")
+    return list(collection.get("features", []))
 
 
 def _resolve_node_id(raw_node_id: object, graph: nx.Graph) -> str | int:
@@ -95,6 +155,24 @@ def get_dashboard_data() -> tuple[nx.MultiDiGraph, pd.DataFrame, tuple[DemandPoi
             demand_weight=float(row.demand_weight),
             network_node=_resolve_node_id(row.network_node, graph),
             synthetic=str(row.synthetic).lower() == "true",
+            locality=str(row.locality),
+            nearest_landmark=(str(row.nearest_landmark) or None),
+            nearest_landmark_distance_m=(
+                float(row.nearest_landmark_distance_m)
+                if hasattr(row, "nearest_landmark_distance_m")
+                and pd.notna(row.nearest_landmark_distance_m)
+                else None
+            ),
+            landmark_osm_type=(
+                str(row.landmark_osm_type)
+                if hasattr(row, "landmark_osm_type") and pd.notna(row.landmark_osm_type)
+                else None
+            ),
+            landmark_osm_id=(
+                str(row.landmark_osm_id)
+                if hasattr(row, "landmark_osm_id") and pd.notna(row.landmark_osm_id)
+                else None
+            ),
         )
         for row in frame.itertuples(index=False)
     )

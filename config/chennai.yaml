@@ -3,8 +3,8 @@ network_type: drive
 osm_cache_dir: data/networks
 offline: false
 simplify: true
-# OSMnx bbox order: west, south, east, north. This is the OSM Chennai city boundary extent.
-bbox: [80.1339233, 12.8519771, 80.3328982, 13.2351580]
+# OSMnx bbox order: west, south, east, north. Covers the Chennai study localities, including Tambaram.
+bbox: [80.05, 12.82, 80.36, 13.27]
 # Public Asia Overpass mirror. No API key is required; identify the client with a User-Agent.
 overpass_url: https://ovp.dresel.systems/api-as
 http_user_agent: "EVOptimizationDemo/0.1 (research prototype)"

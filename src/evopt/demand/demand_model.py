@@ -7,7 +7,7 @@ from dataclasses import asdict, dataclass
 
 @dataclass(frozen=True, slots=True)
 class DemandPoint:
-    """A synthetic EV charging demand point snapped to a road graph node."""
+    """A synthetic charging estimate snapped to a mapped road node."""
 
     demand_id: str
     latitude: float
@@ -16,6 +16,11 @@ class DemandPoint:
     demand_weight: float
     network_node: str | int
     synthetic: bool = True
+    locality: str = ""
+    nearest_landmark: str | None = None
+    nearest_landmark_distance_m: float | None = None
+    landmark_osm_type: str | None = None
+    landmark_osm_id: str | None = None
 
     def to_record(self) -> dict[str, object]:
         """Return a serialization-friendly mapping."""

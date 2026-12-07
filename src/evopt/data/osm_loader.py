@@ -32,6 +32,7 @@ def load_road_network(
     overpass_url: str | None = None,
     http_user_agent: str | None = None,
     overpass_rate_limit: bool | None = None,
+    refresh: bool = False,
 ) -> nx.MultiDiGraph:
     """Load a cached OSM road graph or download and cache it.
 
@@ -51,7 +52,7 @@ def load_road_network(
         validate_graph(graph)
         return graph  # type: ignore[return-value]
 
-    if cache_path.exists():
+    if cache_path.exists() and not refresh:
         try:
             return load_cache()
         except Exception as exc:
@@ -85,7 +86,7 @@ def load_road_network(
         ox.save_graphml(graph, filepath=cache_path)
         return graph
     except Exception as exc:
-        if cache_path.exists():
+        if cache_path.exists() and not refresh:
             try:
                 LOGGER.warning("OSM download failed; using cached graph %s: %s", cache_path, exc)
                 return load_cache()

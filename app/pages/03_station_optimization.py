@@ -4,7 +4,12 @@ from __future__ import annotations
 
 import streamlit as st
 
-from app.components.data import get_dashboard_data, get_placement_results, require_local_data
+from app.components.data import (
+    get_dashboard_data,
+    get_locality_features,
+    get_placement_results,
+    require_local_data,
+)
 from app.components.map_view import render_map
 from app.components.metric_cards import render_metrics
 from app.components.sidebar import init_page
@@ -50,6 +55,7 @@ st.caption("Station locations use seeded farthest-point sampling. They are candi
 render_map(
     graph=graph,
     demand=demand,
+    locality_boundaries=get_locality_features(),
     candidates=candidates,
     selected_station_ids=selected_ids,
     heatmap=False,

@@ -6,6 +6,7 @@ import streamlit as st
 
 from app.components.data import (
     get_dashboard_data,
+    get_locality_features,
     get_placement_results,
     load_json_report,
     require_local_data,
@@ -50,6 +51,7 @@ st.caption("Demand is synthetic. Selected stations are from the saved placement 
 render_map(
     graph=graph,
     demand=demand_frame,
+    locality_boundaries=get_locality_features(),
     candidates=candidates,
     selected_station_ids=selected_ids,
     height=620,

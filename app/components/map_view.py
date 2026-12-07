@@ -11,8 +11,10 @@ from folium.plugins import HeatMap
 import networkx as nx
 import pandas as pd
 from streamlit_folium import st_folium
+from shapely.geometry import shape
 
 from evopt.core.schemas import CandidateSite
+from app.components.location_labels import format_location
 
 
 CHENNAI_CENTER = (13.0475, 80.2090)
@@ -30,6 +32,8 @@ def build_map(
     height: int = 620,
     center: tuple[float, float] | None = None,
     zoom_start: int = 10,
+    locality_boundaries: Sequence[dict[str, object]] = (),
+    selected_locality: str | None = None,
 ) -> folium.Map:
     coordinates = [
         (float(row.latitude), float(row.longitude))
@@ -41,7 +45,25 @@ def build_map(
             (float(graph.nodes[node]["y"]), float(graph.nodes[node]["x"]))
             for node in route_nodes
         )
-    map_center = center or (coordinates[0] if coordinates else CHENNAI_CENTER)
+    selected_boundary = next(
+        (
+            feature
+            for feature in locality_boundaries
+            if (feature.get("properties") or {}).get("locality") == selected_locality
+        ),
+        None,
+    )
+    if selected_boundary:
+        properties = selected_boundary.get("properties") or {}
+        locality_center = (
+            float(properties["label_latitude"]),
+            float(properties["label_longitude"]),
+        )
+        west, south, east, north = shape(selected_boundary["geometry"]).bounds
+        coordinates.extend(((south, west), (north, east)))
+    else:
+        locality_center = None
+    map_center = center or locality_center or (coordinates[0] if coordinates else CHENNAI_CENTER)
     map_object = folium.Map(
         location=map_center,
         zoom_start=zoom_start,
@@ -57,35 +79,103 @@ def build_map(
             max_zoom=12,
         )
 
+    if locality_boundaries:
+        feature_collection = {"type": "FeatureCollection", "features": list(locality_boundaries)}
+        locality_group = folium.FeatureGroup(name="Locality study areas", show=True)
+
+        def locality_style(feature: dict[str, object]) -> dict[str, object]:
+            properties = feature.get("properties") or {}
+            is_selected = properties.get("locality") == selected_locality
+            style: dict[str, object] = {
+                "color": "#b4532a" if is_selected else "#236e65",
+                "weight": 3 if is_selected else 1.5,
+                "fillColor": "#e6a36d" if is_selected else "#6eb7a7",
+                "fillOpacity": 0.24 if is_selected else 0.1,
+            }
+            if properties.get("boundary_kind") == "osm_point_catchment":
+                style["dashArray"] = "5 4"
+                style["fillOpacity"] = 0.08
+            return style
+
+        folium.GeoJson(
+            feature_collection,
+            name="Mapped locality geometry",
+            style_function=locality_style,
+            tooltip=folium.GeoJsonTooltip(fields=["locality"], aliases=["Locality:"]),
+            popup=folium.GeoJsonPopup(
+                fields=["locality", "boundary_note"],
+                aliases=["Locality:", "Mapped area basis:"],
+            ),
+        ).add_to(locality_group)
+        for feature in locality_boundaries:
+            properties = feature.get("properties") or {}
+            locality = str(properties.get("locality", ""))
+            if not locality:
+                continue
+            label_location = (
+                float(properties["label_latitude"]),
+                float(properties["label_longitude"]),
+            )
+            folium.Marker(
+                label_location,
+                icon=folium.DivIcon(
+                    html=(
+                        '<div style="font-size:12px;font-weight:700;color:#123c39;'
+                        'text-shadow:-1px -1px 2px white,1px 1px 2px white;white-space:nowrap">'
+                        f"{html.escape(locality)}</div>"
+                    ),
+                    icon_size=(130, 20),
+                    icon_anchor=(0, 0),
+                ),
+                tooltip=locality,
+            ).add_to(locality_group)
+        locality_group.add_to(map_object)
+
     if demand is not None and not demand.empty:
-        demand_group = folium.FeatureGroup(name="Synthetic demand", show=True)
         if heatmap:
+            demand_group = folium.FeatureGroup(name="Synthetic demand heat", show=True)
             HeatMap(
                 [
-                    [float(row.latitude), float(row.longitude), float(row.demand_weight)]
+                    [float(row.latitude), float(row.longitude), float(getattr(row, "demand_weight", 1.0))]
                     for row in demand.itertuples(index=False)
                 ],
-                radius=15,
-                blur=17,
+                radius=16,
+                blur=18,
                 min_opacity=0.25,
                 name="Weighted demand heat",
             ).add_to(demand_group)
-        else:
-            highlighted = set(highlight_demand_ids)
-            for row in demand.itertuples(index=False):
-                demand_id = str(row.demand_id)
-                folium.CircleMarker(
-                    location=(float(row.latitude), float(row.longitude)),
-                    radius=7 if demand_id in highlighted else 3,
-                    color="#ca5b32" if demand_id in highlighted else "#1e8b74",
-                    fill=True,
-                    fill_opacity=0.75,
-                    weight=1,
-                    tooltip=(
-                        f"{html.escape(demand_id)} · {float(row.charging_demand_kwh):.1f} kWh"
-                    ),
-                ).add_to(demand_group)
-        demand_group.add_to(map_object)
+            demand_group.add_to(map_object)
+
+        demand_points_group = folium.FeatureGroup(name="Demand points", show=True)
+        highlighted = set(highlight_demand_ids)
+        for row in demand.itertuples(index=False):
+            demand_id = str(getattr(row, "demand_id", ""))
+            locality = str(getattr(row, "locality", ""))
+            landmark = getattr(row, "nearest_landmark", None)
+            location_label = format_location(locality, landmark)
+            amount = float(row.charging_demand_kwh)
+            locality_text = html.escape(locality or "Locality unavailable")
+            landmark_text = html.escape(str(landmark)) if landmark else "—"
+            popup_html = (
+                f"<b>{html.escape(location_label)}</b><br>"
+                f"Locality: {locality_text}<br>"
+                f"Nearest landmark: {landmark_text}<br>"
+                f"Estimated charging demand: {amount:.1f} kWh<br>"
+                "Synthetic estimate"
+            )
+            color = "#ca5b32" if demand_id in highlighted else "#174f49"
+            folium.CircleMarker(
+                location=(float(row.latitude), float(row.longitude)),
+                radius=6 if demand_id in highlighted else 3,
+                color=color,
+                fill_color=color,
+                fill=True,
+                fill_opacity=0.82,
+                weight=1,
+                tooltip=f"{html.escape(location_label)} · {amount:.1f} kWh",
+                popup=folium.Popup(popup_html, max_width=300),
+            ).add_to(demand_points_group)
+        demand_points_group.add_to(map_object)
 
     selected = set(selected_station_ids)
     station_group = folium.FeatureGroup(name="Candidate stations", show=True)

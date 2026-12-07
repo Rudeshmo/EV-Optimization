@@ -91,6 +91,27 @@ def test_download_is_saved_to_cache(tmp_path, sample_graph, monkeypatch):
     assert calls[0][0] == ("Test Area",)
 
 
+def test_refresh_replaces_existing_graph_cache(tmp_path, sample_graph, monkeypatch):
+    cache = tmp_path / "test_area_drive.graphml"
+    nx.write_graphml(sample_graph, cache)
+    refreshed = sample_graph.copy()
+    refreshed.add_node(4, x=80.31, y=13.05)
+    calls = []
+
+    def save(graph, filepath):
+        nx.write_graphml(graph, filepath)
+
+    fake_osmnx = types.SimpleNamespace(
+        graph_from_place=lambda *args, **kwargs: calls.append((args, kwargs)) or refreshed,
+        load_graphml=lambda filepath: pytest.fail("refresh must bypass the existing cache"),
+        save_graphml=save,
+    )
+    monkeypatch.setitem(sys.modules, "osmnx", fake_osmnx)
+    graph = load_road_network("Test Area", cache_dir=tmp_path, refresh=True)
+    assert graph.number_of_nodes() == 4
+    assert len(calls) == 1
+
+
 def test_download_failure_is_reported_without_cache(tmp_path, monkeypatch):
     fake_osmnx = types.SimpleNamespace(
         graph_from_place=lambda *args, **kwargs: (_ for _ in ()).throw(RuntimeError("offline"))

@@ -41,6 +41,15 @@ def _load_demand(path: Path, graph: nx.Graph) -> list[DemandPoint]:
                 demand_weight=float(row["demand_weight"]),
                 network_node=resolve_node_id(row["network_node"]),
                 synthetic=row.get("synthetic", "true").strip().lower() == "true",
+                locality=row.get("locality", "").strip(),
+                nearest_landmark=row.get("nearest_landmark", "").strip() or None,
+                nearest_landmark_distance_m=(
+                    float(row["nearest_landmark_distance_m"])
+                    if row.get("nearest_landmark_distance_m", "").strip()
+                    else None
+                ),
+                landmark_osm_type=row.get("landmark_osm_type", "").strip() or None,
+                landmark_osm_id=row.get("landmark_osm_id", "").strip() or None,
             )
             for row in rows
         ]

@@ -6,7 +6,7 @@ The project is being delivered phase by phase. Results are labeled by their sour
 
 ## Status
 
-Phases 1–7 are implemented. The Streamlit dashboard includes a live Chennai demand/station map and pages for optimization, routing, SUMO results, algorithm comparisons, and reports. See [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md) for progress and limitations.
+Phases 1–8 are implemented. The Streamlit dashboard uses mapped Chennai localities and road nodes for synthetic demand, with locality filters, named map popups, and a location-first demand table. It also includes optimization, routing, SUMO results, algorithm comparisons, and reports. See [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md) for progress and limitations.
 
 ## Quick start
 
@@ -18,13 +18,15 @@ python -m venv .venv
 python -m pip install -r requirements-dev.txt
 python -m pip install -e .
 python scripts/download_network.py
+python scripts/download_localities.py
+python scripts/download_landmarks.py
 python scripts/generate_demand.py --count 250 --seed 42
 streamlit run app/main.py
 ```
 
 The map uses public OpenStreetMap tiles. SUMO is installed separately only when you want to run a simulation; see [installation](docs/installation.md).
 
-To acquire the configured Chennai road graph, run `python scripts/download_network.py`. The graph is cached under `data/networks/`; use `--offline` to load only a prior cache. The downloader uses a public Asia Overpass mirror and identifies itself with a User-Agent; no key is required. Synthetic demand can be generated with `python scripts/generate_demand.py --count 250 --seed 42` after a graph has been cached. Synthetic records are explicitly flagged as synthetic.
+The road graph covers the Chennai study area, including the selected Tambaram locality. If you already have an older cached graph, refresh it with `python scripts/download_network.py --refresh`. For the current ten selected localities, OSM returns mapped place points or larger municipal zones rather than exact neighbourhood polygons. The project uses a visibly marked 1 km study catchment around the OSM mapped point or geocoded center; broader municipal zone polygons are not presented as locality boundaries. `download_landmarks.py` reads named features from a local OSM extract when available and otherwise queries the public Asia Overpass mirror. No API key is required. Generated demand coordinates are exact road-node coordinates; charging demand and weights are synthetic estimates, never observed EV statistics.
 
 Classical station placement uses the shared weighted-coverage and access-distance objective described in [the mathematical formulation](docs/mathematical_formulation.md). Run `python scripts/run_optimization.py --candidate-count 12 --station-budget 3` to compare greedy, exact-small-instance, and OR-Tools CP-SAT results. Sample output is in `experiments/results/chennai_classical_seed42.json`.
 

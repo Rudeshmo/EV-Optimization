@@ -4,8 +4,14 @@ from __future__ import annotations
 
 import streamlit as st
 
-from app.components.data import get_dashboard_data, get_placement_results, require_local_data
+from app.components.data import (
+    get_dashboard_data,
+    get_locality_features,
+    get_placement_results,
+    require_local_data,
+)
 from app.components.input_controls import choose_route_endpoints
+from app.components.location_labels import format_location
 from app.components.map_view import render_map
 from app.components.metric_cards import render_metrics
 from app.components.sidebar import init_page
@@ -64,6 +70,7 @@ with right:
         route_stations = [site for site in candidates if site.station_id in selected_ids]
         render_map(
             graph=graph,
+            locality_boundaries=get_locality_features(),
             candidates=route_stations,
             selected_station_ids=selected_ids,
             route_nodes=route.node_path,
@@ -99,4 +106,9 @@ if route.feasible:
             use_container_width=True,
             hide_index=True,
         )
-    st.caption(f"Synthetic trip: {origin_id} → {destination_id}. Battery and speed values are user-configured estimates.")
+    st.caption(
+        "Synthetic trip: "
+        f"{format_location(origin.locality, origin.nearest_landmark)} → "
+        f"{format_location(destination.locality, destination.nearest_landmark)}. "
+        "Battery and speed values are user-configured estimates."
+    )
