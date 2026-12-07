@@ -1,0 +1,12 @@
+osmnx==2.0.1
+networkx==3.4.2
+numpy==2.2.3
+pandas==2.2.3
+scipy==1.15.2
+qiskit==1.4.2
+qiskit-aer==0.17.0
+ortools==9.12.4544
+streamlit==1.43.2
+folium==0.19.5
+streamlit-folium==0.24.0
+plotly==6.0.0
