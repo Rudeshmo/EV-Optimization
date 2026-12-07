@@ -7,3 +7,7 @@ installation_cost_penalty: 0.02
 exact_max_assignments: 1000000
 ortools_time_limit_seconds: 30.0
 ortools_objective_scale: 100000
+qaoa_depth: 1
+qaoa_shots: 1024
+qaoa_max_iterations: 40
+qaoa_max_qubits: 18

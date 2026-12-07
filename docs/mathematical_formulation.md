@@ -41,3 +41,33 @@ The implementation computes `d_ij` on the directed road network in the demand-to
 Candidates are road graph nodes selected by deterministic farthest-point sampling. A seeded first point is followed by nodes maximizing minimum geographic separation, using a local equirectangular approximation suitable for city-scale extents.
 
 All demand in the sample run is synthetic. The objective weights and penalty parameters are demonstration settings, not calibrated Chennai charging behavior.
+
+## QUBO encoding
+
+For each candidate station `j`, `x_j ∈ {0,1}` indicates selection. For each demand/site pair with positive service score, `y_ij ∈ {0,1}` assigns demand `i` to station `j`; `z_i ∈ {0,1}` marks demand as unassigned. The assignment equality is:
+
+```text
+Σ_j y_ij + z_i = 1
+y_ij <= x_j
+```
+
+The station-count upper bound is represented with binary slack bits `s_b`:
+
+```text
+Σ_j x_j + Σ_b 2^b s_b = K
+```
+
+The minimized unconstrained binary polynomial is the negative service objective plus installation cost and quadratic penalties:
+
+```text
+E = -Σ_ij u_ij y_ij + βΣ_j c_j x_j
+    + PΣ_i(Σ_j y_ij + z_i - 1)^2
+    + PΣ_ij y_ij(1 - x_j)
+    + P(Σ_j x_j + Σ_b 2^b s_b - K)^2
+```
+
+The default penalty `P` exceeds the sum of all positive service scores and the installation-cost objective span. Thus any violated encoded constraint costs more than any possible service-score gain, and the all-unassigned, zero-station state remains a feasible energy-zero reference. Optional installation-cost ceilings are not yet represented in this QUBO encoding; the station-count budget is.
+
+## Ising and QAOA
+
+The encoder maps each binary variable with `x_i=(1-Z_i)/2`. For a linear QUBO term `a_i x_i`, the Ising contributions are `a_i/2 - a_i Z_i/2`. For a quadratic term `b_ij x_i x_j`, they are `b_ij/4 * (I - Z_i - Z_j + Z_i Z_j)`. The QAOA circuit prepares a uniform superposition, applies p cost layers and p transverse-field X-mixer layers, and measures every QUBO variable. COBYLA tunes the angles using Qiskit Statevector expectation values; Qiskit Aer produces the final shot counts. The solver selects the highest-objective feasible station set actually observed in those measured samples, or reports no feasible sample.
