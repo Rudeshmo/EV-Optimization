@@ -12,7 +12,7 @@ Phase 2 (road network and synthetic demand) is implemented. See [DEVELOPMENT_STA
 
 Python 3.11 is the target runtime. Create a virtual environment and install `requirements.txt`; then run `streamlit run app/main.py` after the dashboard phase is complete. SUMO is installed separately from Python packages; see `docs/installation.md` once available.
 
-To acquire a road graph, run `python scripts/download_network.py`. The graph is cached under `data/networks/`; use `--offline` to load only a prior cache. Synthetic demand can be generated with `python scripts/generate_demand.py --count 250 --seed 42` after a graph has been cached. Synthetic records are explicitly flagged as synthetic.
+To acquire the configured Chennai road graph, run `python scripts/download_network.py`. The graph is cached under `data/networks/`; use `--offline` to load only a prior cache. The downloader uses a public Asia Overpass mirror and identifies itself with a User-Agent; no key is required. Synthetic demand can be generated with `python scripts/generate_demand.py --count 250 --seed 42` after a graph has been cached. Synthetic records are explicitly flagged as synthetic.
 
 ## Project layout
 

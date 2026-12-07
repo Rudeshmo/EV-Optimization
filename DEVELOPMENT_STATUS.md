@@ -5,7 +5,7 @@ Last updated: 2026-12-07
 ## Phase progress
 
 - [x] Phase 1: Repository skeleton, environment inspection, and public GitHub push complete.
-- [~] Phase 2: OSM caching/loading, graph validation/processing, and synthetic demand generation implemented and tested; live Chennai download was attempted but interrupted after the request stalled, so no road dataset is cached yet.
+- [x] Phase 2: OSM caching/loading, graph validation/processing, synthetic demand generation, and a local Chennai road dataset are complete.
 - [ ] Phase 3: Classical placement.
 - [ ] Phase 4: QUBO and QAOA.
 - [ ] Phase 5: Battery-aware routing.
@@ -13,7 +13,7 @@ Last updated: 2026-12-07
 - [ ] Phase 7: Streamlit dashboard.
 - [ ] Phase 8: Integration, testing, documentation, and demo outputs.
 
-Overall estimate: 22% (Phase 1 complete; Phase 2 code and deterministic tests complete, with live network acquisition still to demonstrate).
+Overall estimate: 25% (Phases 1 and 2 complete).
 
 ## Environment
 
@@ -21,6 +21,8 @@ Overall estimate: 22% (Phase 1 complete; Phase 2 code and deterministic tests co
 - Git: 2.54.0 available.
 - NumPy 2.1.3, pandas 2.2.2, SciPy 1.15.1 already present globally.
 - A project-local `.venv` now has OSMnx 2.0.1, NetworkX 3.4.2, NumPy 2.2.3, pandas 2.2.3, and pytest 8.3.5 installed; other application dependencies remain pending.
+- Chennai OSM extract cached locally at `data/raw/chennai_roads.osm` (39.9 MB) and `data/networks/chennai_tamil_nadu_india_drive.graphml` (122.6 MB). Graph: 126,367 nodes, 313,079 directed edges, 252 strongly connected components.
+- Generated local synthetic demand at `data/demand/synthetic_demand.csv`: 250 points, seed 42, total estimated charging demand 8,606.548 kWh. These data files are ignored by Git.
 - Qiskit, Qiskit Aer, OR-Tools, Streamlit, Folium, Plotly, sumolib, and TraCI are not installed in the project environment.
 - `sumo` command is not available on PATH.
 - The current workspace has no Git repository or remote configured. GitHub app search found no installed repository named `EV-Optimization`; a remote destination is still needed for pushes.
@@ -30,7 +32,8 @@ Overall estimate: 22% (Phase 1 complete; Phase 2 code and deterministic tests co
 - The dashboard and optimization/routing/simulation modules are pending.
 - Full dependency pins passed `python -m pip install --dry-run -r requirements-dev.txt` on Python 3.11.9; only the Phase 2 subset was installed in `.venv`.
 - SUMO is a separate system installation and is currently unavailable.
-- No Chennai network or experimental results have been downloaded/generated; the live OSM request stalled and was stopped.
+- The current extract uses the OSM geocoded Chennai city bounding box (12.8519771–13.2351580 N, 80.1339233–80.3328982 E); it is a practical urban-area subset, not the full Greater Chennai metropolitan region.
+- OSM data timestamp: 2026-12-05T21:22:02Z. Source: OpenStreetMap via the public Asia Overpass mirror; attribution is documented in `docs/data_sources.md`.
 
 ## Commands
 
@@ -41,5 +44,5 @@ Overall estimate: 22% (Phase 1 complete; Phase 2 code and deterministic tests co
 
 ## Next action
 
-Proceed to Phase 3: classical charging station placement, after deciding whether to retry live OSM acquisition first.
+Proceed to Phase 3: classical charging station placement.
 

@@ -29,6 +29,9 @@ def load_road_network(
     bbox: Sequence[float] | None = None,
     offline: bool = False,
     simplify: bool = True,
+    overpass_url: str | None = None,
+    http_user_agent: str | None = None,
+    overpass_rate_limit: bool | None = None,
 ) -> nx.MultiDiGraph:
     """Load a cached OSM road graph or download and cache it.
 
@@ -60,6 +63,14 @@ def load_road_network(
 
     try:
         import osmnx as ox
+
+        # The URL and identity can be configured for public Overpass mirrors.
+        if overpass_url is not None:
+            ox.settings.overpass_url = overpass_url.rstrip("/")
+        if http_user_agent is not None:
+            ox.settings.http_user_agent = http_user_agent
+        if overpass_rate_limit is not None:
+            ox.settings.overpass_rate_limit = overpass_rate_limit
 
         if bbox is None:
             graph = ox.graph_from_place(study_area, network_type=network_type, simplify=simplify)
